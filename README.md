@@ -42,7 +42,7 @@ POST - http://localhost:8080/api/events
 
 ```
 {
-"packageId": 150000000L,
+"packageId": 150000000,
 "driverId": 1,
 "status": "PICKED_UP",
 "timestamp": "2026-05-21T17:45:00.000Z"

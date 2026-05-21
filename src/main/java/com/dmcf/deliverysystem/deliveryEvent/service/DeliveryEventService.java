@@ -6,6 +6,7 @@ import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.sqs.SqsClient;
 import software.amazon.awssdk.services.sqs.model.MessageAttributeValue;
 import software.amazon.awssdk.services.sqs.model.SendMessageRequest;
+import software.amazon.awssdk.services.sqs.model.SendMessageResponse;
 import tools.jackson.databind.ObjectMapper;
 
 import java.util.Map;
@@ -18,6 +19,7 @@ public class DeliveryEventService {
 
     public DeliveryEventService(DriverRepository driverRepository) {
         this.queueUrl = System.getenv("AWS_SQS_QUEUE_URL");
+        System.out.println("Queue URL: " + queueUrl);
         if (queueUrl == null || queueUrl.isEmpty()) {
             throw new RuntimeException("AWS_SQS_QUEUE_URL environment variable not set. Please see env.example for required vars.");
         }
@@ -41,23 +43,30 @@ public class DeliveryEventService {
         }
 
         if (request.getStatus() == null) {
-            throw new IllegalArgumentException("Status cannot be null.");
+            throw new IllegalArgumentException("Status cant be null.");
         }
 
-        String messageBody = new ObjectMapper().writeValueAsString(request);
+        try {
+            String messageBody = new ObjectMapper().writeValueAsString(request);
 
-        SendMessageRequest sendMsgRequest = SendMessageRequest.builder()
-                .queueUrl(queueUrl)
-                .messageBody(messageBody)
-                // Wanted to filter from SQS to an SNS topic based on attribute for specificity
-                .messageAttributes(Map.of(
-                        "status", MessageAttributeValue.builder()
-                                .stringValue(request.getStatus().toString())
-                                .dataType("String")
-                                .build()
-                        ))
-                .build();
+            SendMessageRequest sendMsgRequest = SendMessageRequest.builder()
+                    .queueUrl(queueUrl)
+                    .messageBody(messageBody)
+                    // i filter by one attribute here on sns, could have done body.
+                    // seemed more explicit
+                    .messageAttributes(Map.of(
+                            "status", MessageAttributeValue.builder()
+                                    .stringValue(request.getStatus().toString())
+                                    .dataType("String")
+                                    .build()
+                    ))
+                    .build();
 
-        sqsClient.sendMessage(sendMsgRequest);
+            SendMessageResponse response = sqsClient.sendMessage(sendMsgRequest);
+            System.out.println("Message sent successfully: " + response.messageId());
+        } catch (Exception e) {
+            System.err.println("Error sending to SQS: " + e.getMessage());
+            throw new RuntimeException("Failed to publish event: " + e.getMessage());
+        }
     }
 }
