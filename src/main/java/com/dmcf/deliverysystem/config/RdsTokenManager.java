@@ -10,6 +10,7 @@ import java.io.InputStreamReader;
 import java.util.concurrent.atomic.AtomicReference;
 
 /**
+ * AI Generated for QOL so I didnt have to keep refreshing token every 15mins, got annoying.
  * Simple token manager that runs AWS CLI command every 14 minutes.
  * Stores the token in memory for the datasource to use.
  */

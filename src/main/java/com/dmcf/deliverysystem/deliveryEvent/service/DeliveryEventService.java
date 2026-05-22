@@ -25,15 +25,15 @@ public class DeliveryEventService {
 
     public DeliveryEventService(DriverRepository driverRepository, DeliveryEventRepository deliveryEventRepository) {
         this.queueUrl = System.getenv("AWS_SQS_QUEUE_URL");
+        String region = System.getenv("AWS_REGION");
 
-        // debugging the queue, first one didnt work and couldnt figure out why
+        // debugging the queue, first queue I made didnt work and couldnt figure out why
         System.out.println("Queue URL: " + queueUrl);
 
         if (queueUrl == null || queueUrl.isEmpty()) {
-            throw new RuntimeException("AWS_SQS_QUEUE_URL environment variable not set. Please see env.example for required vars.");
+            throw new RuntimeException("AWS_SQS_QUEUE_URL environment variable not set. See .env.example for required vars.");
         }
 
-        String region = System.getenv("AWS_REGION");
         if (region == null || region.isEmpty()) {
             region = "us-east-1"; // default cuz this is where mine defaulted
         }
@@ -44,40 +44,6 @@ public class DeliveryEventService {
 
         this.driverRepository = driverRepository;
         this.deliveryEventRepository = deliveryEventRepository;
-    }
-
-    public List<DeliveryEvent> findAll() {
-        return this.deliveryEventRepository.findAll();
-    }
-
-    public List<DeliveryEvent> findByDriverId(Integer driverId) {
-        return this.deliveryEventRepository.findByDriverId(driverId);
-    }
-
-    // Needed plural for when we are in analytics endpoint
-    public List<DeliveryEvent> findByDriverIds(List<Integer> driverId) {
-        return this.deliveryEventRepository.findByDriverIds(driverId);
-    }
-
-    public List<DeliveryEvent> findByDriverIdsAndRegions(List<Integer> driverIds, List<String> regions) {
-        List<DriverRegion> regionEnums = new ArrayList<>();
-
-        for (String region : regions) {
-            regionEnums.add(DriverRegion.valueOf(region.toUpperCase()));
-        }
-
-        return this.deliveryEventRepository.findByDriverIdsAndRegions(driverIds, regionEnums);
-    }
-
-    // had to use the full package name or it was confusing it with aws region package
-    public List<DeliveryEvent> findByRegions(List<String> regions) {
-        List<DriverRegion> regionEnums = new ArrayList<>();
-
-        for (String region : regions) {
-            regionEnums.add(DriverRegion.valueOf(region.toUpperCase()));
-        }
-
-        return this.deliveryEventRepository.findByRegions(regionEnums);
     }
 
     public void createDeliveryEventObject(CreateDeliveryRequest request) {
@@ -139,5 +105,34 @@ public class DeliveryEventService {
             System.err.println("Error sending to SQS: " + e.getMessage());
             throw new RuntimeException("Failed to publish event: " + e.getMessage());
         }
+    }
+
+    public List<DeliveryEvent> findAll() {
+        return this.deliveryEventRepository.findAll();
+    }
+
+    // Needed plural for when we are in analytics endpoint
+    public List<DeliveryEvent> findByDriverIds(List<Integer> driverId) {
+        return this.deliveryEventRepository.findByDriverIds(driverId);
+    }
+
+    public List<DeliveryEvent> findByDriverIdsAndRegions(List<Integer> driverIds, List<String> regions) {
+        List<DriverRegion> regionEnums = new ArrayList<>();
+
+        for (String region : regions) {
+            regionEnums.add(DriverRegion.valueOf(region.toUpperCase()));
+        }
+
+        return this.deliveryEventRepository.findByDriverIdsAndRegions(driverIds, regionEnums);
+    }
+
+    public List<DeliveryEvent> findByRegions(List<String> regions) {
+        List<DriverRegion> regionEnums = new ArrayList<>();
+
+        for (String region : regions) {
+            regionEnums.add(DriverRegion.valueOf(region.toUpperCase()));
+        }
+
+        return this.deliveryEventRepository.findByRegions(regionEnums);
     }
 }

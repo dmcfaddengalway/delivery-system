@@ -10,6 +10,7 @@ import org.springframework.context.annotation.Configuration;
 import javax.sql.DataSource;
 
 /**
+ * AI Generated for QOL so I didnt have to keep refreshing token every 15mins, got annoying.
  * Configures a datasource that uses RDS IAM authentication with automatic token refresh.
  */
 @Configuration

@@ -24,13 +24,4 @@ public class DeliveryController {
 
         return "DeliveryEvent published to SQS Queue.";
     }
-
-//    @PostMapping("/batch")
-//    public String createDeliveryEventsBatch(@RequestBody java.util.List<CreateDeliveryRequest> requests) {
-//        for (CreateDeliveryRequest request : requests) {
-//            deliveryEventService.publishEvent(request);
-//        }
-//
-//        return "Batch of " + requests.size() + " delivery events published to SQS Queue.";
-//    }
 }

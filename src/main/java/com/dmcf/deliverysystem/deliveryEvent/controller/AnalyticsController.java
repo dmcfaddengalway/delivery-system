@@ -43,7 +43,7 @@ class AnalyticsController {
         //    }
 
     // Pass 3: realised they should all be queryParams as it says SHOULD over MUST
-    // having driverId mandatory but region not doesnt really work
+    // having driverId mandatory but region doesnt really work
     @GetMapping("/analytics")
     public List<DeliveryEvent> getAllDeliveries(
             @RequestParam(required = false) List<Integer> driverIds,
@@ -65,8 +65,10 @@ class AnalyticsController {
             return this.deliveryEventService.findByRegions(regions);
         }
 
-        System.out.println("and were here...");
-        // else just return every event if no filters
+        // 2 options:
+        // 1) Return every event if no filters
         return deliveryEventService.findAll();
+        // 2) Return empty array
+        // return new ArrayList<>();
     }
 }

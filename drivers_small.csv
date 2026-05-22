@@ -1,0 +1,11 @@
+driver_id,driver_name,phone_number,email,region
+1,Patricia Johnson,0870000001,pjohnson@drive.com,south
+2,John Williams,0870000002,jwilliams@drive.com,east
+3,Linda Brown,0870000003,lbrown@drive.com,west
+4,Robert Jones,0870000004,rjones@drive.com,north
+5,Elizabeth Garcia,0870000005,egarcia@drive.com,south
+6,Richard Miller,0870000006,rmiller@drive.com,east
+7,Jessica Davis,0870000007,jdavis@drive.com,west
+8,Thomas Rodriguez,0870000008,trodriguez@drive.com,north
+9,Karen Martinez,0870000009,kmartinez@drive.com,south
+10,James Smith,0870000010,jsmith@drive.com,east
