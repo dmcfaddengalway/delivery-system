@@ -1,6 +1,6 @@
 package com.dmcf.deliverysystem.driver.model;
 
-import com.dmcf.deliverysystem.common.constants.Region;
+import com.dmcf.deliverysystem.common.constants.DriverRegion;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 
@@ -12,15 +12,15 @@ public class Driver {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Integer driverId;
 
     private String name;
     private String phone;
     private String email;
-    private Region region;
+    private DriverRegion region;
 
-    public Driver(Integer id, String name, String phone, String email, Region region) {
-        this.id = id;
+    public Driver(Integer driverId, String name, String phone, String email, DriverRegion region) {
+        this.driverId = driverId;
         this.name = name;
         this.phone = phone;
         this.email = email;
@@ -54,19 +54,19 @@ public class Driver {
         this.email = email;
     }
 
-    public Region getRegion() {
+    public DriverRegion getRegion() {
         return region;
     }
 
-    public void setRegion(Region region) {
+    public void setRegion(DriverRegion region) {
         this.region = region;
     }
 
     public Integer getId() {
-        return id;
+        return driverId;
     }
 
     public void setId(Integer id) {
-        this.id = id;
+        this.driverId = id;
     }
 }

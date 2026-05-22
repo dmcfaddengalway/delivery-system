@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 public class CreateDeliveryRequest {
 
     private Long packageId;
-    private Integer driverId; // Has to be same as the DriverModel
+    private Integer driverId; // same as the DriverModel, should have used long here for id
     private Status status;
     private LocalDateTime timestamp;
 

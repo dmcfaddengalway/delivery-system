@@ -1,6 +1,7 @@
 package com.dmcf.deliverysystem.common.constants;
 
-public enum Region {
+public enum DriverRegion {
+    ALL,
     NORTH,
     SOUTH,
     EAST,

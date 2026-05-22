@@ -1,12 +1,12 @@
 package com.dmcf.deliverysystem.driver.service;
 
-import com.dmcf.deliverysystem.common.constants.Region;
+import com.dmcf.deliverysystem.common.constants.DriverRegion;
 
 public class CreateDriverRequest {
     private String name;
     private String email;
     private String phone;
-    private Region region;
+    private DriverRegion region;
 
     public String getName() {
         return name;
@@ -32,11 +32,11 @@ public class CreateDriverRequest {
         this.phone = phone;
     }
 
-    public Region getRegion() {
+    public DriverRegion getRegion() {
         return region;
     }
 
-    public void setRegion(Region region) {
+    public void setRegion(DriverRegion region) {
         this.region = region;
     }
 }

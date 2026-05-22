@@ -1,6 +1,6 @@
 package com.dmcf.deliverysystem.driver.service;
 
-import com.dmcf.deliverysystem.common.constants.Region;
+import com.dmcf.deliverysystem.common.constants.DriverRegion;
 import com.dmcf.deliverysystem.driver.model.Driver;
 import com.dmcf.deliverysystem.driver.repository.DriverRepository;
 
@@ -55,6 +55,7 @@ public class DriverService {
                     continue;
                 }
 
+                // CSV, comma separated, split by token ','
                 String[] info = line.split(",");
 
                 Driver driver = new Driver();
@@ -63,7 +64,7 @@ public class DriverService {
                 driver.setEmail(info[3]);
 
                 String regionStr = info[4].trim().toUpperCase();  // Convert to uppercase
-                Region region = Region.valueOf(regionStr);
+                DriverRegion region = DriverRegion.valueOf(regionStr);
                 driver.setRegion(region);
 
                 drivers.add(driver);
