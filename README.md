@@ -72,10 +72,10 @@ Example request body:
 }
 ```
 
-#### Upload Driver CSV
-POST - http://localhost:8080/api/import
+#### Upload Drivers (by CSV file)
+GET - http://localhost:8080/api/drivers/import
 
-See files in github (root folder) for small and large dataset.
+See files in github (root folder) for dataset.
 
 ---
 
@@ -114,14 +114,24 @@ GET - http://localhost:8080/api/analytics?regions=North,West
 #### Query by Driver(s) & Region(s)
 GET - http://localhost:8080/api/analytics?driverIds=1,2&regions=North
 
+#### Query by Date Range
+GET - http://localhost:8080/api/analytics?fromDate=2026-05-22T08:00:00&toDate=2026-05-22T18:00:00
+
+#### Combined: Drivers + Regions + Dates
+GET - http://localhost:8080/api/analytics?driverIds=1,5&regions=NORTH&fromDate=2026-05-22T08:00:00&toDate=2026-05-22T18:00:00
+
 #### Query for all delivery events (default fallback)
 GET - http://localhost:8080/api/analytics
 
 ### Query Params
-| Field       | Type               | Required | Description                                                                       |
-|-------------|--------------------:|----------|-----------------------------------------------------------------------------------|
-| `driverIds` | List of integers   | No       | One or more driver IDs. Comma-separated                 |
-| `regions`   | List of strings    | No       | One or more regions. One of: `NORTH`, `SOUTH`, `EAST`, or `WEST`. Comma separated |
+### Query Parameters
+
+| Field       | Type               | Required | Description                                                                      |
+|-------------|--------------------:|----------|----------------------------------------------------------------------------------|
+| `driverIds` | List of integers   | No       | One or more driver IDs. Comma-separated|
+| `regions`   | List of strings    | No       | One or more regions. One of: `NORTH`, `SOUTH`, `EAST`, or `WEST`. Comma separated or repeated |
+| `fromDate`  | ISO 8601 timestamp | No       | Filter deliveries on or after this date. Format: `2026-05-22T08:00:00`          |
+| `toDate`    | ISO 8601 timestamp | No       | Filter deliveries on or before this date. Format: `2026-05-22T18:00:00`         |
 
 ### Stats:
 ID of each driver in each region:

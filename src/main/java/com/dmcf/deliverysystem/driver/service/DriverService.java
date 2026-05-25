@@ -25,8 +25,8 @@ public class DriverService {
         return this.driverRepository.findAll();
     }
 
-    public Driver findDriverById(Integer driverId) {
-        return this.driverRepository.findDriverById(driverId);
+    public Driver findByDriverId(Integer driverId) {
+        return this.driverRepository.findByDriverId(driverId);
     }
 
     public Driver createIndividualDriver(CreateDriverRequest request) {

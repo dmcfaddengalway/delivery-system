@@ -10,9 +10,7 @@ import java.util.List;
 @Repository
 public interface DriverRepository extends JpaRepository<Driver, Integer> {
 
-    Driver findDriverById(Integer id);
-
-    Driver findDriversByRegion(DriverRegion region);
+    Driver findByDriverId(Integer driverId);
 
     List<Driver> findAll();
 }

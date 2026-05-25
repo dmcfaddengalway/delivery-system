@@ -13,9 +13,6 @@ public interface DeliveryEventRepository extends JpaRepository<DeliveryEvent, Lo
 
     List<DeliveryEvent> findAll();
 
-    @Query("SELECT d FROM DeliveryEvent d WHERE d.driverId = :driverId")
-    List<DeliveryEvent> findByDriverId(Integer driverId);
-
     @Query("SELECT d FROM DeliveryEvent d WHERE d.driverId IN :driverIds")
     List<DeliveryEvent> findByDriverIds(List<Integer> driverIds);
 

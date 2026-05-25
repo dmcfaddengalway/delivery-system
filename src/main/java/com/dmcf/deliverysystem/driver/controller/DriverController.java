@@ -26,7 +26,7 @@ public class DriverController {
 
     @GetMapping("/drivers/{driverId}")
     public Driver findOne(@PathVariable Integer driverId) {
-        return this.driverService.findDriverById(driverId);
+        return this.driverService.findByDriverId(driverId);
     }
 
     @PostMapping
@@ -34,7 +34,7 @@ public class DriverController {
         return driverService.createIndividualDriver(newDriverRequest);
     }
 
-    @PostMapping("/import")
+    @PostMapping("/drivers/import")
     public String importDrivers(@RequestParam("file") MultipartFile file) throws IOException {
         // Edge cases - empty, not a CSV, missing - throw error
         if (file.isEmpty()) {
@@ -51,7 +51,7 @@ public class DriverController {
 
             return "Drivers imported successfully";
         } catch (Error error) {
-            return "Error Message: " + error.getMessage();
+            return "Drivers couldnt be imported, error: " + error.getMessage();
         }
     }
 }

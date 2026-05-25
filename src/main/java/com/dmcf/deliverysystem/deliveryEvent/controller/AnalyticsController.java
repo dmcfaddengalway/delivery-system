@@ -1,10 +1,15 @@
 package com.dmcf.deliverysystem.deliveryEvent.controller;
 
+import com.dmcf.deliverysystem.common.constants.DriverRegion;
 import com.dmcf.deliverysystem.deliveryEvent.model.DeliveryEvent;
 import com.dmcf.deliverysystem.deliveryEvent.service.DeliveryEventService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
+
+import static org.springframework.http.HttpStatus.OK;
 
 @RestController
 @RequestMapping("/api")
@@ -12,13 +17,13 @@ class AnalyticsController {
     // Example queries to plan for:
         // All deliveries by driver 7
         // All deliveries by driver 7 in the north
-        // Stats:
-            // Number of deliveries by driver 7 within time interval
-            // Number of deliveries by driver 7 with STATUS.FAILED / number of deliveries total
-            // Number of deliveries by driver 7 with STATUS.DELIVERED / number of deliveries total
+        // Number of deliveries by driver 7 within date interval
+        // Number of deliveries by driver 7 with STATUS.FAILED / number of deliveries total
+        // Number of deliveries by driver 7 with STATUS.DELIVERED / number of deliveries total
 
     // Model this after delivery events since we are going to use some elements there
     private final DeliveryEventService deliveryEventService;
+    private final DeliveryEventQuery.Builder queryBuilder = new DeliveryEventQuery.Builder();
 
     public AnalyticsController(DeliveryEventService deliveryEventService) {
         this.deliveryEventService = deliveryEventService;
@@ -43,32 +48,38 @@ class AnalyticsController {
         //    }
 
     // Pass 3: realised they should all be queryParams as it says SHOULD over MUST
-    // having driverId mandatory but region doesnt really work
+    // eg. can have any of the params and not the rest of them
     @GetMapping("/analytics")
-    public List<DeliveryEvent> getAllDeliveries(
+    public ResponseEntity<List<DeliveryEvent>> getDeliveryData(
             @RequestParam(required = false) List<Integer> driverIds,
-            @RequestParam(required = false) List<String> regions
+            @RequestParam(required = false) List<DriverRegion> regions,
+            @RequestParam(required = false) LocalDateTime fromDate,
+            @RequestParam(required = false) LocalDateTime toDate
     ) {
-        System.out.println(driverIds);
-        System.out.println(regions);
+        DeliveryEventQuery analyticsQuery = queryBuilder
+                .driverIds(driverIds)
+                .regions(regions)
+                .fromDate(fromDate)
+                .toDate(toDate)
+                .build();
+
+        List<DeliveryEvent> deliveryEventData = deliveryEventService.getAnalyticsData(analyticsQuery);
+
+        return ResponseEntity.status(OK).body(deliveryEventData);
 
         // what if both filters
-        if (driverIds != null && !driverIds.isEmpty() && regions != null && !regions.isEmpty()) {
-            return this.deliveryEventService.findByDriverIdsAndRegions(driverIds, regions);
-        }
-
-        if (driverIds != null && !driverIds.isEmpty()) {
-            return this.deliveryEventService.findByDriverIds(driverIds);
-        }
-
-        if (regions != null && !regions.isEmpty()) {
-            return this.deliveryEventService.findByRegions(regions);
-        }
-
-        // 2 options:
-        // 1) Return every event if no filters
-        return deliveryEventService.findAll();
-        // 2) Return empty array
-        // return new ArrayList<>();
+        // scrapped this as I knew if i expanded this with toDate and fromDate
+        // this would be too expressive and long
+//        if (driverIds != null && !driverIds.isEmpty() && regions != null && !regions.isEmpty()) {
+//            return this.deliveryEventService.findByDriverIdsAndRegions(driverIds, regions);
+//        }
+//
+//        if (driverIds != null && !driverIds.isEmpty()) {
+//            return this.deliveryEventService.findByDriverIds(driverIds);
+//        }
+//
+//        if (regions != null && !regions.isEmpty()) {
+//            return this.deliveryEventService.findByRegions(regions);
+//        }
     }
 }

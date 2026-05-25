@@ -1,9 +1,10 @@
 package com.dmcf.deliverysystem.deliveryEvent.service;
 
-import com.dmcf.deliverysystem.common.constants.DriverRegion;
+import com.dmcf.deliverysystem.deliveryEvent.controller.DeliveryEventQuery;
 import com.dmcf.deliverysystem.deliveryEvent.model.DeliveryEvent;
 import com.dmcf.deliverysystem.deliveryEvent.repository.DeliveryEventRepository;
 import com.dmcf.deliverysystem.driver.repository.DriverRepository;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.sqs.SqsClient;
@@ -12,9 +13,12 @@ import software.amazon.awssdk.services.sqs.model.SendMessageRequest;
 import software.amazon.awssdk.services.sqs.model.SendMessageResponse;
 import tools.jackson.databind.ObjectMapper;
 
-import java.util.ArrayList;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
+
+import static com.dmcf.deliverysystem.util.CollectionUtils.isNullOrEmpty;
+import static org.springframework.http.HttpStatus.OK;
 
 @Service
 public class DeliveryEventService {
@@ -107,32 +111,65 @@ public class DeliveryEventService {
         }
     }
 
-    public List<DeliveryEvent> findAll() {
-        return this.deliveryEventRepository.findAll();
-    }
+    public List<DeliveryEvent> getAnalyticsData(DeliveryEventQuery query) {
+        boolean hasDriverIds = isDriverSpecified(query);
+        boolean hasRegions = isRegionSpecified(query);
 
-    // Needed plural for when we are in analytics endpoint
-    public List<DeliveryEvent> findByDriverIds(List<Integer> driverId) {
-        return this.deliveryEventRepository.findByDriverIds(driverId);
-    }
+        List<DeliveryEvent> data = null;
 
-    public List<DeliveryEvent> findByDriverIdsAndRegions(List<Integer> driverIds, List<String> regions) {
-        List<DriverRegion> regionEnums = new ArrayList<>();
-
-        for (String region : regions) {
-            regionEnums.add(DriverRegion.valueOf(region.toUpperCase()));
+        if (hasDriverIds && hasRegions) {
+            data = this.deliveryEventRepository.findByDriverIdsAndRegions(
+                    query.getDriverIds(),
+                    query.getRegions()
+            );
+        } else if (hasDriverIds) {
+            data = this.deliveryEventRepository.findByDriverIds(query.getDriverIds());
+        } else if (hasRegions) {
+            data = this.deliveryEventRepository.findByRegions(query.getRegions());
+        } else {
+            data = this.deliveryEventRepository.findAll();
         }
 
-        return this.deliveryEventRepository.findByDriverIdsAndRegions(driverIds, regionEnums);
-    }
-
-    public List<DeliveryEvent> findByRegions(List<String> regions) {
-        List<DriverRegion> regionEnums = new ArrayList<>();
-
-        for (String region : regions) {
-            regionEnums.add(DriverRegion.valueOf(region.toUpperCase()));
+        if (query.getFromDate() != null || query.getToDate() != null) {
+            data = filterDatesOfDeliveryEvents(data, query);
         }
 
-        return this.deliveryEventRepository.findByRegions(regionEnums);
+        return data;
+    }
+
+    private boolean isRegionSpecified(DeliveryEventQuery query) {
+        return !isNullOrEmpty(query.getRegions());
+    }
+
+    private boolean isDriverSpecified(DeliveryEventQuery query) {
+        return !isNullOrEmpty(query.getDriverIds());
+    }
+
+    private List<DeliveryEvent> filterDatesOfDeliveryEvents(List<DeliveryEvent> deliveryEvents, DeliveryEventQuery query) {
+        List<DeliveryEvent> data = null;
+        boolean hasFromDate = query.getFromDate() != null;
+        boolean hasToDate = query.getToDate() != null;
+
+        // has both intervals specified
+        if (hasFromDate && hasToDate) {
+            data = deliveryEvents.stream()
+                    .filter(delivEvt -> !delivEvt.getTimestamp().isBefore(query.getFromDate())
+                    && !delivEvt.getTimestamp().isAfter(query.getToDate())).toList();
+        } else if (hasFromDate) {
+            // not specified so give current day
+            data = deliveryEvents.stream()
+                    .filter(delivEvt -> !delivEvt.getTimestamp().isBefore(query.getFromDate()))
+                    .toList();
+        } else {
+            // TODO: use just the current day from 00.00 to 23.59
+            LocalDateTime startOfTheDay = LocalDateTime.now().toLocalDate().atTime(0, 0, 0);
+            LocalDateTime endOfTheDay = LocalDateTime.now().toLocalDate().atTime(23, 59, 59);
+
+            data = deliveryEvents.stream()
+                    .filter(delivEvt -> !delivEvt.getTimestamp().isBefore(startOfTheDay)
+                    && !delivEvt.getTimestamp().isAfter(endOfTheDay)).toList();
+        }
+
+        return data;
     }
 }

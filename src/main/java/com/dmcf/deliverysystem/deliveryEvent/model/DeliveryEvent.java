@@ -45,7 +45,6 @@ public class DeliveryEvent {
     }
 
     // Getters and Setters
-
     public Long getCorrelationId() {
         return correlationId;
     }
