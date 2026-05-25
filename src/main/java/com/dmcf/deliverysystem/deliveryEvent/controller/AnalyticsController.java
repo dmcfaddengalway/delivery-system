@@ -1,6 +1,7 @@
 package com.dmcf.deliverysystem.deliveryEvent.controller;
 
 import com.dmcf.deliverysystem.common.constants.DriverRegion;
+import com.dmcf.deliverysystem.common.util.CollectionUtils;
 import com.dmcf.deliverysystem.data.queries.DeliveryEventQuery;
 import com.dmcf.deliverysystem.deliveryEvent.model.DeliveryEvent;
 import com.dmcf.deliverysystem.deliveryEvent.service.DeliveryEventService;
@@ -8,7 +9,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 
 import static org.springframework.http.HttpStatus.OK;
@@ -62,12 +62,7 @@ class AnalyticsController {
     ) {
         // TODO: have to validate queryParams (toDate no longer than a month out)
 
-        List<DriverRegion> regionEnumValues = new ArrayList<>();
-        if (regions != null && !regions.isEmpty()) {
-            for (String region : regions) {
-                regionEnumValues.add(DriverRegion.valueOf(region.toUpperCase()));
-            }
-        }
+        List<DriverRegion> regionEnumValues = CollectionUtils.convertStringToDriverRegions(regions);
 
         // Note, I used builder here but not in Driver as I wrote Driver first
         // I wanted to show iteration and improvement
@@ -78,7 +73,7 @@ class AnalyticsController {
                 .toDate(toDate)
                 .build();
 
-        List<DeliveryEvent> deliveryEventData = deliveryEventService.getAnalyticsData(analyticsQuery);
+        List<DeliveryEvent> deliveryEventData = deliveryEventService.getAnalytics(analyticsQuery);
 
         return ResponseEntity.status(OK).body(deliveryEventData);
 

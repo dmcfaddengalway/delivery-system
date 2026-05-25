@@ -2,6 +2,7 @@ package com.dmcf.deliverysystem.deliveryEvent.service;
 
 import com.dmcf.deliverysystem.common.constants.DriverRegion;
 import com.dmcf.deliverysystem.common.constants.Status;
+import com.dmcf.deliverysystem.common.util.CollectionUtils;
 import com.dmcf.deliverysystem.data.requests.CreateDeliveryRequest;
 import com.dmcf.deliverysystem.data.queries.DeliveryEventQuery;
 import com.dmcf.deliverysystem.deliveryEvent.model.DeliveryEvent;
@@ -17,12 +18,10 @@ import software.amazon.awssdk.services.sqs.model.SendMessageResponse;
 import tools.jackson.databind.ObjectMapper;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 import static com.dmcf.deliverysystem.common.util.CollectionUtils.isNullOrEmpty;
-import static java.util.Arrays.stream;
 
 @Service
 public class DeliveryEventService {
@@ -117,7 +116,7 @@ public class DeliveryEventService {
         }
     }
 
-    public List<DeliveryEvent> getAnalyticsData(DeliveryEventQuery query) {
+    public List<DeliveryEvent> getAnalytics(DeliveryEventQuery query) {
         boolean hasDriverIds = isDriverIdSpecified(query);
         boolean hasRegions = isRegionSpecified(query);
 
@@ -150,12 +149,7 @@ public class DeliveryEventService {
         long statusFailed = 0;
         long deliveredAvgPerDay = 0;
 
-        List<DriverRegion> regionEnumValues = new ArrayList<>();
-        if (regions != null && !regions.isEmpty()) {
-            for (String region : regions) {
-                regionEnumValues.add(DriverRegion.valueOf(region.toUpperCase()));
-            }
-        }
+        List<DriverRegion> regionEnumValues = CollectionUtils.convertStringToDriverRegions(regions);
 
         // can reuse the same DeliveryEventQuery object and builder pattern
         DeliveryEventQuery metricsQuery = queryBuilder
@@ -166,7 +160,7 @@ public class DeliveryEventService {
                 .build();
 
         // we need all filtered events to calculate percentages
-        events = getAnalyticsData(metricsQuery);
+        events = getAnalytics(metricsQuery);
 
         totalDeliveries = events.size();
         statusDelivered = events.stream()

@@ -31,13 +31,13 @@ As I used my personal laptop for this coding challenge and not my work laptop, w
 ### Reqs:
 1. AWS acct (w/ RDS, SQS permission)
 2. Postman acct to use the API endpoints
-2. Java 17
-3. Maven
+3. Java 17
+4. Maven
 
 ### Steps:
 1. Clone the repo
 2. Copy `.env.example` to `.env`
-3. Fill in your AWS values (can show in the interview)
+3. Fill in the AWS values (will share in email)
 4. export AWS_SQS_QUEUE_URL="your-queue-url"
    export AWS_REGION="us-east-1"
 
@@ -83,17 +83,17 @@ POST - http://localhost:8080/api/events
 
 ### Request Body
 
-| Field       | Type               | Description                                                                           |
-|-------------|--------------------|---------------------------------------------------------------------------------------|
-| `packageId` | UUID (Long in dev) | The package identifier. Will fail if invalid.                                         |
-| `driverId`  | Integer            | Valid driver ID. Request fails if driver not found.                                   |
-| `status`    | string             | Delivery status. One of: `PICKED_UP`, `IN_TRANSIT`, `DELIVERED`, `FAILED`, `RETURNED` |
-| `timestamp` | timestamp          | Created automatically server-side. Overwritten if specified.                          |
+| Field       | Type                           | Description                                                                           |
+|-------------|--------------------------------|---------------------------------------------------------------------------------------|
+| `packageId` | Long (Should use UUID in prod) | The package identifier. Will fail if invalid.                                         |
+| `driverId`  | Integer                        | Valid driver ID. Request fails if driver not found.                                   |
+| `status`    | string                         | Delivery status. One of: `PICKED_UP`, `IN_TRANSIT`, `DELIVERED`, `FAILED`, `RETURNED` |
+| `timestamp` | timestamp                      | Created automatically server-side. Overwritten if not specified.                      |
 
 Example request body:
 ```
 {
-"packageId": 150000000,
+"packageId": 2000,
 "driverId": 1,
 "status": "PICKED_UP",
 "timestamp": "2026-05-21T17:45:00.000Z"
@@ -123,14 +123,37 @@ GET - http://localhost:8080/api/analytics
 
 ### Query Params
 
-| Field       | Type               | Required | Description                                                                      |
-|-------------|--------------------:|----------|----------------------------------------------------------------------------------|
-| `driverIds` | List of integers   | No       | One or more driver IDs. Comma-separated|
-| `regions`   | List of strings    | No       | One or more regions. One of: `NORTH`, `SOUTH`, `EAST`, or `WEST`. Comma separated or repeated |
-| `fromDate`  | ISO 8601 timestamp | No       | Filter deliveries on or after this date. Format: `2026-05-22T08:00:00`          |
-| `toDate`    | ISO 8601 timestamp | No       | Filter deliveries on or before this date. Format: `2026-05-22T18:00:00`         |
+| Field       |               Type | Required | Description                                                                                   |
+|-------------|-------------------:|----------|-----------------------------------------------------------------------------------------------|
+| `driverIds` |   List of integers | No       | One or more driver IDs. Comma-separated                                                       |
+| `regions`   |    List of strings | No       | One or more regions. One of: `NORTH`, `SOUTH`, `EAST`, or `WEST`. Comma separated or repeated |
+| `fromDate`  | ISO 8601 timestamp | No       | Filter deliveries on or after this date. Format: `2026-05-22T08:00:00`                        |
+| `toDate`    | ISO 8601 timestamp | No       | Filter deliveries on or before this date. Format: `2026-05-22T18:00:00`                       |
 
 ### Bonus SQS Email Notification
 ![SQS Email upon deliveryEvent](./SQSEmail.PNG)
 
-## Metrics
+### Metrics
+#### Total Deliveries (no driver, no region filter)
+GET - https://localhost:8080/api/metrics
+
+Example response:
+```
+{
+    "region": [],
+    "totalNumOfDeliveries": 49,
+    "totalDelivered": 10,
+    "totalFailed": 5,
+    "driverId": null
+}
+```
+
+#### Metrics filtered by driver. NOT filtered by region
+GET - https://localhost:8080/api/metrics?driverIds=1
+
+#### Metrics filtered by region. NOT filtered by driver
+GET - https://localhost:8080/api/metrics?regions=North
+
+#### Metrics filtered by driver AND region
+GET - https://localhost:8080/api/metrics?driverIds=1,3&regions=North
+
