@@ -17,16 +17,16 @@ I did a bit extra work in case this app was for consumers. I added SQS to receiv
 As well, if this app was for consumers, I would prioritise consistency of the information over availability. Albeit, many times An Post hs told me my package is in transit, when yesterday it said it was delivered, yet I always get my package somehow. So everyone expects this data to be slightly inacurate. Figured an innacurate reading is better than none at all. 
 
 ## Queries
-I referenced this Spring Boot JPA documentation: https://docs.spring.io/spring-data/jpa/reference/repositories/query-methods-details.html as the IntelliJ editor gave me hints in the <Driver/DeliveryEvent>Repository method were so simple with no body.
+I referenced this Spring Boot JPA documentation: https://docs.spring.io/spring-data/jpa/reference/repositories/query-methods-details.html for the queries and how to name the methods.
 
-Given the explicit instructions: "A query should define", and not "must", I thought there might be some flexibility in what info a user queries with. A user may not specify dates (given a default interval), or region and just want a big overview.
+Given the explicit instructions: "A query should define", and not "must", I thought there might be some flexibility in what info a user queries with. A user may not specify dates (given a default interval), or region and just want a big overview of every deliveryEvent.
 
 ## AI
-I built and iterated over the controller, service and repository directories myself. I commented there my thoughts as I went through to give a good picture of my thought process. Any files generated with AI, like the token refresh classes to save me from refreshing my access token every 15mins, are explicitly marked as AI generated.
+I built and iterated over the controller, service and repository directories myself. I commented there my thoughts as I went through to give a good picture of my thought process. Any files generated with AI, like the token refresh classes or some parts of teh README.md to save me from refreshing my access token every 15mins, are explicitly marked as AI generated.
 
-Our company does encourage the use of AI, so to me not using it like one would for documentation, would be a mistake too. But not admitting to using it would be a lie. It's a tool like any other and I did use it to springboard ideas and ensure I was doing best practices (eg. how to hand this over and not expose my API keys, queue links on github)
+Our company does encourage the use of AI, so to me, not using it would not demonstrate my ability to use appropriately relevant tools. But not admitting to using it would be a lie. I still also need to demonstrate my programming abilities through the project though. It's a tool like any other and I did use it to springboard ideas and ensure I was doing best practices (eg. how to hand this over and not expose my API keys, queue links on github)
 
-As I expected to not be able to access my work laptop, the downloaded packages over the years like Brew, JVM, ZSH terminal etc... I did this on my personal laptop. I didn't have anything downloaded on this, so I ocassionally had to use AI to triage errors in what I needed to install. 
+As I expected to not be able to access my work laptop and the downloaded packages over the years like Brew, JVM, ZSH terminal etc... I decided to do this coding challenge on my personal laptop. I didn't have anything coding related downloaded, so I ocassionally had to use AI to triage errors in installing drivers, packages, setting up my coding environment etc... 
 
 ## Setup
 
@@ -130,3 +130,6 @@ SOUTH: 2
 EAST: 3
 WEST: 5, 6, 7
 ALL regions: 4, 8
+
+## Bonus SQS Email Notification
+![SQS Email upon deliveryEvent](./SQSEmail.PNG)
