@@ -1,17 +1,17 @@
-package com.dmcf.deliverysystem.data.responses;
+package com.dmcf.deliverysystem.data.delivery;
 
 import com.dmcf.deliverysystem.common.constants.DriverRegion;
 
 import java.util.List;
 
-public class DeliveryMetrics {
+public class DeliveryMetricsResponse {
     private List<Integer> driverIds;
     private List<DriverRegion> region;
     private Long totalNumOfDeliveries;
     private Long totalDelivered;
     private Long totalFailed;
 
-    public DeliveryMetrics(
+    public DeliveryMetricsResponse(
             List<Integer> driverIds,
             List<DriverRegion> region,
             Long totalNumOfDeliveries,

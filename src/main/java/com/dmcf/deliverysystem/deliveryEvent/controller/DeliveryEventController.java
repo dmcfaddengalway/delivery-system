@@ -1,15 +1,15 @@
 package com.dmcf.deliverysystem.deliveryEvent.controller;
 
-import com.dmcf.deliverysystem.data.requests.CreateDeliveryRequest;
+import com.dmcf.deliverysystem.data.delivery.CreateDeliveryRequest;
 import com.dmcf.deliverysystem.deliveryEvent.service.DeliveryEventService;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/events")
-public class DeliveryController {
+public class DeliveryEventController {
     private final DeliveryEventService deliveryEventService;
 
-    public DeliveryController(DeliveryEventService deliveryEventService) {
+    public DeliveryEventController(DeliveryEventService deliveryEventService) {
         this.deliveryEventService = deliveryEventService;
     }
 

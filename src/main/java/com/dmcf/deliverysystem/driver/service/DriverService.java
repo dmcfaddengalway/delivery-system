@@ -1,7 +1,7 @@
 package com.dmcf.deliverysystem.driver.service;
 
 import com.dmcf.deliverysystem.common.constants.DriverRegion;
-import com.dmcf.deliverysystem.data.requests.CreateDriverRequest;
+import com.dmcf.deliverysystem.data.driver.CreateDriverRequest;
 import com.dmcf.deliverysystem.driver.entity.Driver;
 import com.dmcf.deliverysystem.driver.repository.DriverRepository;
 
@@ -31,8 +31,7 @@ public class DriverService {
         // TODO: throw IllegalArgumentException here if the driver isnt found
     }
 
-    public Driver createIndividualDriver(CreateDriverRequest request) {
-        // Could also use a builder here, addedum: see analytics
+    public Driver createDriver(CreateDriverRequest request) {
         Driver driver = new Driver();
 
         driver.setName(request.getName());

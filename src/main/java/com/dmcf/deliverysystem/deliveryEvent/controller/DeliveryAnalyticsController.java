@@ -2,7 +2,7 @@ package com.dmcf.deliverysystem.deliveryEvent.controller;
 
 import com.dmcf.deliverysystem.common.constants.DriverRegion;
 import com.dmcf.deliverysystem.common.util.CollectionUtils;
-import com.dmcf.deliverysystem.data.queries.DeliveryEventQuery;
+import com.dmcf.deliverysystem.data.delivery.DeliveryEventQuery;
 import com.dmcf.deliverysystem.deliveryEvent.entity.DeliveryEvent;
 import com.dmcf.deliverysystem.deliveryEvent.service.DeliveryEventService;
 import org.springframework.http.ResponseEntity;
@@ -15,7 +15,7 @@ import static org.springframework.http.HttpStatus.OK;
 
 @RestController
 @RequestMapping("/api")
-class AnalyticsController {
+class DeliveryAnalyticsController {
     // Example queries to plan for:
         // All deliveries by driver 7
         // All deliveries by driver 7 in the north
@@ -29,7 +29,7 @@ class AnalyticsController {
     private final DeliveryEventService deliveryEventService;
     private final DeliveryEventQuery.Builder queryBuilder = new DeliveryEventQuery.Builder();
 
-    public AnalyticsController(DeliveryEventService deliveryEventService) {
+    public DeliveryAnalyticsController(DeliveryEventService deliveryEventService) {
         this.deliveryEventService = deliveryEventService;
     }
 

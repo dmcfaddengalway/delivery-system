@@ -1,4 +1,4 @@
-package com.dmcf.deliverysystem.data.requests;
+package com.dmcf.deliverysystem.data.driver;
 
 import com.dmcf.deliverysystem.common.constants.DriverRegion;
 

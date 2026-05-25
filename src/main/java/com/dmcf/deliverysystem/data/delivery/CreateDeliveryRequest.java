@@ -1,4 +1,4 @@
-package com.dmcf.deliverysystem.data.requests;
+package com.dmcf.deliverysystem.data.delivery;
 
 import com.dmcf.deliverysystem.common.constants.Status;
 
@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 public class CreateDeliveryRequest {
 
     private Long packageId;
-    private Integer driverId; // same as the DriverModel, should have used long here for id
+    private Integer driverId; // same as the DriverModel, should have used UUID here for id
     private Status status;
     private LocalDateTime timestamp;
 

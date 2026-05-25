@@ -1,6 +1,6 @@
 package com.dmcf.deliverysystem.deliveryEvent.controller;
 
-import com.dmcf.deliverysystem.data.responses.DeliveryMetrics;
+import com.dmcf.deliverysystem.data.delivery.DeliveryMetricsResponse;
 import com.dmcf.deliverysystem.deliveryEvent.service.DeliveryEventService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,7 +16,7 @@ import static org.springframework.http.HttpStatus.OK;
 
 @RestController
 @RequestMapping("/api/metrics")
-public class MetricsController {
+public class DeliveryMetricsController {
     // Metrics:
         // Number of deliveries by driver 7 within a date interval
         // Number of deliveries by driver 7 with STATUS.FAILED within a date interval
@@ -28,7 +28,7 @@ public class MetricsController {
 
     private DeliveryEventService deliveryEventService;
 
-    public MetricsController(DeliveryEventService deliveryEventService) {
+    public DeliveryMetricsController(DeliveryEventService deliveryEventService) {
         this.deliveryEventService = deliveryEventService;
     }
 
@@ -68,8 +68,8 @@ public class MetricsController {
             }
         }
 
-        DeliveryMetrics deliveryMetrics = deliveryEventService.getMetrics(driverIds, regions, fromDate, toDate);
+        DeliveryMetricsResponse deliveryMetricsResponse = deliveryEventService.getMetrics(driverIds, regions, fromDate, toDate);
 
-        return ResponseEntity.status(OK).body(deliveryMetrics);
+        return ResponseEntity.status(OK).body(deliveryMetricsResponse);
     }
 }

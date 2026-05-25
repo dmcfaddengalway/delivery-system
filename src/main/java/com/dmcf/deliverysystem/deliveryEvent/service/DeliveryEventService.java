@@ -3,10 +3,10 @@ package com.dmcf.deliverysystem.deliveryEvent.service;
 import com.dmcf.deliverysystem.common.constants.DriverRegion;
 import com.dmcf.deliverysystem.common.constants.Status;
 import com.dmcf.deliverysystem.common.util.CollectionUtils;
-import com.dmcf.deliverysystem.data.requests.CreateDeliveryRequest;
-import com.dmcf.deliverysystem.data.queries.DeliveryEventQuery;
+import com.dmcf.deliverysystem.data.delivery.CreateDeliveryRequest;
+import com.dmcf.deliverysystem.data.delivery.DeliveryEventQuery;
 import com.dmcf.deliverysystem.deliveryEvent.entity.DeliveryEvent;
-import com.dmcf.deliverysystem.data.responses.DeliveryMetrics;
+import com.dmcf.deliverysystem.data.delivery.DeliveryMetricsResponse;
 import com.dmcf.deliverysystem.deliveryEvent.repository.DeliveryEventRepository;
 import com.dmcf.deliverysystem.driver.repository.DriverRepository;
 import org.springframework.stereotype.Service;
@@ -138,7 +138,7 @@ public class DeliveryEventService {
         return deliveryEventList;
     }
 
-    public DeliveryMetrics getMetrics(List<Integer> driverIds, List<String> regions, LocalDateTime fromDate, LocalDateTime toDate) {
+    public DeliveryMetricsResponse getMetrics(List<Integer> driverIds, List<String> regions, LocalDateTime fromDate, LocalDateTime toDate) {
         List<DeliveryEvent> events;
         long totalDeliveries = 0;
         long statusDelivered = 0;
@@ -167,7 +167,7 @@ public class DeliveryEventService {
                 .count();
         // Future: add PICKED_UP, RETURNED and IN_TRANSIT too
 
-        return new DeliveryMetrics(driverIds, regionEnumValues, totalDeliveries, statusDelivered, statusFailed);
+        return new DeliveryMetricsResponse(driverIds, regionEnumValues, totalDeliveries, statusDelivered, statusFailed);
     }
 
     private boolean isRegionSpecified(DeliveryEventQuery query) {
