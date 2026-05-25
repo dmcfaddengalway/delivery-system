@@ -56,6 +56,8 @@ class AnalyticsController {
             @RequestParam(required = false) LocalDateTime fromDate,
             @RequestParam(required = false) LocalDateTime toDate
     ) {
+        // TODO: have to validate queryParams (toDate no longer than a month out)
+
         DeliveryEventQuery analyticsQuery = queryBuilder
                 .driverIds(driverIds)
                 .regions(regions)

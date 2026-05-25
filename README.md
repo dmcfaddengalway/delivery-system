@@ -67,7 +67,7 @@ Example request body:
 {
     "name": "Penelope Pasta",
     "email": "penelope.pasta@rigatoni.com",
-    "phone": 0871122334,
+    "phone": "0871122334",
     "region": "NORTH"
 }
 ```
@@ -88,7 +88,7 @@ POST - http://localhost:8080/api/events
 | Field       | Type               | Description                                                                           |
 |-------------|--------------------|---------------------------------------------------------------------------------------|
 | `packageId` | UUID (Long in dev) | The package identifier. Will fail if invalid.                                         |
-| `driverId`  | string             | Valid driver ID. Request fails if driver not found.                                   |
+| `driverId`  | Integer            | Valid driver ID. Request fails if driver not found.                                   |
 | `status`    | string             | Delivery status. One of: `PICKED_UP`, `IN_TRANSIT`, `DELIVERED`, `FAILED`, `RETURNED` |
 | `timestamp` | timestamp          | Created automatically server-side. Overwritten if specified.                          |
 
@@ -124,7 +124,6 @@ GET - http://localhost:8080/api/analytics?driverIds=1,5&regions=NORTH&fromDate=2
 GET - http://localhost:8080/api/analytics
 
 ### Query Params
-### Query Parameters
 
 | Field       | Type               | Required | Description                                                                      |
 |-------------|--------------------:|----------|----------------------------------------------------------------------------------|
