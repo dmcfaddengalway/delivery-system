@@ -1,4 +1,4 @@
-package com.dmcf.deliverysystem.util;
+package com.dmcf.deliverysystem.common.util;
 
 import java.util.List;
 

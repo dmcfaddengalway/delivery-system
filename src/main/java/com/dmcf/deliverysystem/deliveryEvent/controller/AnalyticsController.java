@@ -1,6 +1,7 @@
 package com.dmcf.deliverysystem.deliveryEvent.controller;
 
 import com.dmcf.deliverysystem.common.constants.DriverRegion;
+import com.dmcf.deliverysystem.data.queries.DeliveryEventQuery;
 import com.dmcf.deliverysystem.deliveryEvent.model.DeliveryEvent;
 import com.dmcf.deliverysystem.deliveryEvent.service.DeliveryEventService;
 import org.springframework.http.ResponseEntity;
@@ -22,9 +23,7 @@ class AnalyticsController {
         // All deliveries by driver 7 in the north between May 1 and May 31
         // All deliveries in the north between May 1 and May 31
         // All deliveries between May 1 and May 31
-        // Number of deliveries by driver 7 within date interval
-        // Number of deliveries by driver 7 with STATUS.FAILED / number of deliveries total
-        // Number of deliveries by driver 7 with STATUS.DELIVERED / number of deliveries total
+        // and other permutations...
 
     // Model this after delivery events since we are going to use some elements there
     private final DeliveryEventService deliveryEventService;
@@ -65,11 +64,13 @@ class AnalyticsController {
 
         List<DriverRegion> regionEnumValues = new ArrayList<>();
         if (regions != null && !regions.isEmpty()) {
-            for(String region : regions) {
+            for (String region : regions) {
                 regionEnumValues.add(DriverRegion.valueOf(region.toUpperCase()));
             }
         }
 
+        // Note, I used builder here but not in Driver as I wrote Driver first
+        // I wanted to show iteration and improvement
         DeliveryEventQuery analyticsQuery = queryBuilder
                 .driverIds(driverIds)
                 .regions(regionEnumValues)
@@ -83,7 +84,7 @@ class AnalyticsController {
 
         // what if both filters
         // scrapped this as I knew if i expanded this with toDate and fromDate
-        // this would be too expressive and long
+        // this would be too expressive and long, so I decided to use builder
 //        if (driverIds != null && !driverIds.isEmpty() && regions != null && !regions.isEmpty()) {
 //            return this.deliveryEventService.findByDriverIdsAndRegions(driverIds, regions);
 //        }
@@ -96,4 +97,10 @@ class AnalyticsController {
 //            return this.deliveryEventService.findByRegions(regions);
 //        }
     }
+
+    // Will make it its own controller
+//    @GetMapping("/metrics")
+//    public ResponseEntity<Integer> getMetrics() {
+//        @RequestParam(required = false)
+//    }
 }

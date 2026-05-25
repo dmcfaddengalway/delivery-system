@@ -1,4 +1,4 @@
-package com.dmcf.deliverysystem.deliveryEvent.service;
+package com.dmcf.deliverysystem.data.requests;
 
 import com.dmcf.deliverysystem.common.constants.Status;
 

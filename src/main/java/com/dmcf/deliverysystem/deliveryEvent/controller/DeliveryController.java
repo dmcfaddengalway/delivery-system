@@ -1,8 +1,7 @@
 package com.dmcf.deliverysystem.deliveryEvent.controller;
 
-import com.dmcf.deliverysystem.deliveryEvent.service.CreateDeliveryRequest;
+import com.dmcf.deliverysystem.data.requests.CreateDeliveryRequest;
 import com.dmcf.deliverysystem.deliveryEvent.service.DeliveryEventService;
-import com.dmcf.deliverysystem.driver.repository.DriverRepository;
 import org.springframework.web.bind.annotation.*;
 
 @RestController

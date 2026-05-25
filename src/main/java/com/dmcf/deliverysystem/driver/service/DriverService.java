@@ -1,6 +1,7 @@
 package com.dmcf.deliverysystem.driver.service;
 
 import com.dmcf.deliverysystem.common.constants.DriverRegion;
+import com.dmcf.deliverysystem.data.requests.CreateDriverRequest;
 import com.dmcf.deliverysystem.driver.model.Driver;
 import com.dmcf.deliverysystem.driver.repository.DriverRepository;
 
@@ -31,7 +32,7 @@ public class DriverService {
     }
 
     public Driver createIndividualDriver(CreateDriverRequest request) {
-        // Could also use a builder here
+        // Could also use a builder here, addedum: see analytics
         Driver driver = new Driver();
 
         driver.setName(request.getName());

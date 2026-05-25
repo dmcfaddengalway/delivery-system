@@ -1,7 +1,11 @@
 package com.dmcf.deliverysystem.deliveryEvent.service;
 
-import com.dmcf.deliverysystem.deliveryEvent.controller.DeliveryEventQuery;
+import com.dmcf.deliverysystem.common.constants.DriverRegion;
+import com.dmcf.deliverysystem.common.constants.Status;
+import com.dmcf.deliverysystem.data.requests.CreateDeliveryRequest;
+import com.dmcf.deliverysystem.data.queries.DeliveryEventQuery;
 import com.dmcf.deliverysystem.deliveryEvent.model.DeliveryEvent;
+import com.dmcf.deliverysystem.data.responses.DeliveryMetrics;
 import com.dmcf.deliverysystem.deliveryEvent.repository.DeliveryEventRepository;
 import com.dmcf.deliverysystem.driver.repository.DriverRepository;
 import org.springframework.stereotype.Service;
@@ -13,10 +17,12 @@ import software.amazon.awssdk.services.sqs.model.SendMessageResponse;
 import tools.jackson.databind.ObjectMapper;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import static com.dmcf.deliverysystem.util.CollectionUtils.isNullOrEmpty;
+import static com.dmcf.deliverysystem.common.util.CollectionUtils.isNullOrEmpty;
+import static java.util.Arrays.stream;
 
 @Service
 public class DeliveryEventService {
@@ -24,6 +30,8 @@ public class DeliveryEventService {
     private final String queueUrl;
     private final DriverRepository driverRepository;
     private final DeliveryEventRepository deliveryEventRepository;
+
+    private final DeliveryEventQuery.Builder queryBuilder = new DeliveryEventQuery.Builder();
 
     public DeliveryEventService(DriverRepository driverRepository, DeliveryEventRepository deliveryEventRepository) {
         this.queueUrl = System.getenv("AWS_SQS_QUEUE_URL");
@@ -133,6 +141,43 @@ public class DeliveryEventService {
         }
 
         return data;
+    }
+
+    public DeliveryMetrics getMetrics(List<Integer> driverIds, List<String> regions, LocalDateTime fromDate, LocalDateTime toDate) {
+        List<DeliveryEvent> events;
+        long totalDeliveries = 0;
+        long statusDelivered = 0;
+        long statusFailed = 0;
+        long deliveredAvgPerDay = 0;
+
+        List<DriverRegion> regionEnumValues = new ArrayList<>();
+        if (regions != null && !regions.isEmpty()) {
+            for (String region : regions) {
+                regionEnumValues.add(DriverRegion.valueOf(region.toUpperCase()));
+            }
+        }
+
+        // can reuse the same DeliveryEventQuery object and builder pattern
+        DeliveryEventQuery metricsQuery = queryBuilder
+                .driverIds(driverIds)
+                .regions(regionEnumValues)
+                .fromDate(fromDate)
+                .toDate(toDate)
+                .build();
+
+        // we need all filtered events to calculate percentages
+        events = getAnalyticsData(metricsQuery);
+
+        totalDeliveries = events.size();
+        statusDelivered = events.stream()
+                .filter(delivery -> delivery.getStatus() == Status.DELIVERED)
+                .count();
+        statusFailed = events.stream()
+                .filter(delivery -> delivery.getStatus() == Status.FAILED)
+                .count();
+        // Future: add PICKED_UP, RETURNED and IN_TRANSIT too
+
+        return new DeliveryMetrics(driverIds, regionEnumValues, totalDeliveries, statusDelivered, statusFailed);
     }
 
     private boolean isRegionSpecified(DeliveryEventQuery query) {

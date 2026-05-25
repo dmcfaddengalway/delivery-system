@@ -1,7 +1,7 @@
 package com.dmcf.deliverysystem.driver.controller;
 
 import com.dmcf.deliverysystem.driver.model.Driver;
-import com.dmcf.deliverysystem.driver.service.CreateDriverRequest;
+import com.dmcf.deliverysystem.data.requests.CreateDriverRequest;
 import com.dmcf.deliverysystem.driver.service.DriverService;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
