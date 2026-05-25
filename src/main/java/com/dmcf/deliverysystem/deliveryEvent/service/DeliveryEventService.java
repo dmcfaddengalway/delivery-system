@@ -4,7 +4,6 @@ import com.dmcf.deliverysystem.deliveryEvent.controller.DeliveryEventQuery;
 import com.dmcf.deliverysystem.deliveryEvent.model.DeliveryEvent;
 import com.dmcf.deliverysystem.deliveryEvent.repository.DeliveryEventRepository;
 import com.dmcf.deliverysystem.driver.repository.DriverRepository;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.sqs.SqsClient;
@@ -18,7 +17,6 @@ import java.util.List;
 import java.util.Map;
 
 import static com.dmcf.deliverysystem.util.CollectionUtils.isNullOrEmpty;
-import static org.springframework.http.HttpStatus.OK;
 
 @Service
 public class DeliveryEventService {
@@ -112,7 +110,7 @@ public class DeliveryEventService {
     }
 
     public List<DeliveryEvent> getAnalyticsData(DeliveryEventQuery query) {
-        boolean hasDriverIds = isDriverSpecified(query);
+        boolean hasDriverIds = isDriverIdSpecified(query);
         boolean hasRegions = isRegionSpecified(query);
 
         List<DeliveryEvent> data = null;
@@ -141,7 +139,7 @@ public class DeliveryEventService {
         return !isNullOrEmpty(query.getRegions());
     }
 
-    private boolean isDriverSpecified(DeliveryEventQuery query) {
+    private boolean isDriverIdSpecified(DeliveryEventQuery query) {
         return !isNullOrEmpty(query.getDriverIds());
     }
 

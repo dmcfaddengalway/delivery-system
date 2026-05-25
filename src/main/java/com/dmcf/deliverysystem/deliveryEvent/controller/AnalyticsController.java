@@ -17,6 +17,10 @@ class AnalyticsController {
     // Example queries to plan for:
         // All deliveries by driver 7
         // All deliveries by driver 7 in the north
+        // All deliveries by driver 7 between May 1 and May 31
+        // All deliveries by driver 7 in the north between May 1 and May 31
+        // All deliveries in the north between May 1 and May 31
+        // All deliveries between May 1 and May 31
         // Number of deliveries by driver 7 within date interval
         // Number of deliveries by driver 7 with STATUS.FAILED / number of deliveries total
         // Number of deliveries by driver 7 with STATUS.DELIVERED / number of deliveries total

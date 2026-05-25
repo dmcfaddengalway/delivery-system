@@ -53,7 +53,7 @@ GET - http://localhost:8080/api/drivers
 GET - http://localhost:8080/api/drivers/1
 
 #### Create Driver
-POST - http://localhost:8080/api
+POST - http://localhost:8080/api/drivers
 
 | Field    | Type   | Description                                                 |
 |----------|--------|-------------------------------------------------------------|
@@ -72,10 +72,10 @@ Example request body:
 }
 ```
 
-#### Upload Drivers (by CSV file)
+#### Import Drivers (by CSV file)
 GET - http://localhost:8080/api/drivers/import
 
-See files in github (root folder) for dataset.
+See files in github (root folder) for dataset. I had AI generate me a CSV dataset. 
 
 ---
 

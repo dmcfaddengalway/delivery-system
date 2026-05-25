@@ -29,7 +29,7 @@ public class DriverController {
         return this.driverService.findByDriverId(driverId);
     }
 
-    @PostMapping
+    @PostMapping("/drivers")
     public Driver createOne(@RequestBody CreateDriverRequest newDriverRequest) {
         return driverService.createIndividualDriver(newDriverRequest);
     }

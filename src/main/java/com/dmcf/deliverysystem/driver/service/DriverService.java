@@ -27,10 +27,10 @@ public class DriverService {
 
     public Driver findByDriverId(Integer driverId) {
         return this.driverRepository.findByDriverId(driverId);
+        // TODO: throw IllegalArgumentException here if the driver isnt found
     }
 
     public Driver createIndividualDriver(CreateDriverRequest request) {
-
         // Could also use a builder here
         Driver driver = new Driver();
 
