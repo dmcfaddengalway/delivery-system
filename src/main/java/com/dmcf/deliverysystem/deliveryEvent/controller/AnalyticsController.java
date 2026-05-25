@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.springframework.http.HttpStatus.OK;
@@ -56,15 +57,22 @@ class AnalyticsController {
     @GetMapping("/analytics")
     public ResponseEntity<List<DeliveryEvent>> getDeliveryData(
             @RequestParam(required = false) List<Integer> driverIds,
-            @RequestParam(required = false) List<DriverRegion> regions,
+            @RequestParam(required = false) List<String> regions,
             @RequestParam(required = false) LocalDateTime fromDate,
             @RequestParam(required = false) LocalDateTime toDate
     ) {
         // TODO: have to validate queryParams (toDate no longer than a month out)
 
+        List<DriverRegion> regionEnumValues = new ArrayList<>();
+        if (regions != null && !regions.isEmpty()) {
+            for(String region : regions) {
+                regionEnumValues.add(DriverRegion.valueOf(region.toUpperCase()));
+            }
+        }
+
         DeliveryEventQuery analyticsQuery = queryBuilder
                 .driverIds(driverIds)
-                .regions(regions)
+                .regions(regionEnumValues)
                 .fromDate(fromDate)
                 .toDate(toDate)
                 .build();
