@@ -1,4 +1,4 @@
-package com.dmcf.deliverysystem.deliveryEvent.model;
+package com.dmcf.deliverysystem.deliveryEvent.entity;
 
 import com.dmcf.deliverysystem.common.constants.Status;
 import jakarta.persistence.*;

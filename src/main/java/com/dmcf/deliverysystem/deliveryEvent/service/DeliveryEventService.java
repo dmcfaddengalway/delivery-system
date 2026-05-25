@@ -5,7 +5,7 @@ import com.dmcf.deliverysystem.common.constants.Status;
 import com.dmcf.deliverysystem.common.util.CollectionUtils;
 import com.dmcf.deliverysystem.data.requests.CreateDeliveryRequest;
 import com.dmcf.deliverysystem.data.queries.DeliveryEventQuery;
-import com.dmcf.deliverysystem.deliveryEvent.model.DeliveryEvent;
+import com.dmcf.deliverysystem.deliveryEvent.entity.DeliveryEvent;
 import com.dmcf.deliverysystem.data.responses.DeliveryMetrics;
 import com.dmcf.deliverysystem.deliveryEvent.repository.DeliveryEventRepository;
 import com.dmcf.deliverysystem.driver.repository.DriverRepository;
@@ -70,21 +70,16 @@ public class DeliveryEventService {
             throw new IllegalArgumentException("PackageID cant be null.");
         }
 
-        // Do like we did in driver
-        DeliveryEvent newDeliveryEvent = new DeliveryEvent();
+        LocalDateTime timestamp = request.getTimestamp() != null
+                ? request.getTimestamp()
+                : LocalDateTime.now();
 
-        newDeliveryEvent.setPackageId(request.getPackageId());
-        newDeliveryEvent.setDriverId(request.getDriverId());
-        newDeliveryEvent.setStatus(request.getStatus());
-
-        // Use provided timestamp or default to now
-        if (request.getTimestamp() != null) {
-            newDeliveryEvent.setTimestamp(request.getTimestamp());
-        } else {
-            newDeliveryEvent.setTimestamp(java.time.LocalDateTime.now());
-        }
-
-        System.out.println("New Delivery Event:" + newDeliveryEvent.toString());
+        DeliveryEvent newDeliveryEvent = new DeliveryEvent(
+                request.getPackageId(),
+                request.getDriverId(),
+                request.getStatus(),
+                timestamp
+        );
 
         deliveryEventRepository.save(newDeliveryEvent);
 
@@ -120,26 +115,27 @@ public class DeliveryEventService {
         boolean hasDriverIds = isDriverIdSpecified(query);
         boolean hasRegions = isRegionSpecified(query);
 
-        List<DeliveryEvent> data = null;
+        List<DeliveryEvent> deliveryEventList = null;
 
         if (hasDriverIds && hasRegions) {
-            data = this.deliveryEventRepository.findByDriverIdsAndRegions(
+            deliveryEventList = this.deliveryEventRepository.findByDriverIdsAndRegions(
                     query.getDriverIds(),
                     query.getRegions()
             );
         } else if (hasDriverIds) {
-            data = this.deliveryEventRepository.findByDriverIds(query.getDriverIds());
+            deliveryEventList = this.deliveryEventRepository.findByDriverIds(query.getDriverIds());
         } else if (hasRegions) {
-            data = this.deliveryEventRepository.findByRegions(query.getRegions());
+            deliveryEventList = this.deliveryEventRepository.findByRegions(query.getRegions());
         } else {
-            data = this.deliveryEventRepository.findAll();
+            deliveryEventList = this.deliveryEventRepository.findAll();
         }
 
+        // now filter data back for dates
         if (query.getFromDate() != null || query.getToDate() != null) {
-            data = filterDatesOfDeliveryEvents(data, query);
+            deliveryEventList = filterDatesOfDeliveryEvents(deliveryEventList, query);
         }
 
-        return data;
+        return deliveryEventList;
     }
 
     public DeliveryMetrics getMetrics(List<Integer> driverIds, List<String> regions, LocalDateTime fromDate, LocalDateTime toDate) {
@@ -190,10 +186,13 @@ public class DeliveryEventService {
         // has both intervals specified
         if (hasFromDate && hasToDate) {
             data = deliveryEvents.stream()
-                    .filter(delivEvt -> !delivEvt.getTimestamp().isBefore(query.getFromDate())
-                    && !delivEvt.getTimestamp().isAfter(query.getToDate())).toList();
+                    .filter(delivEvt ->
+                        !delivEvt.getTimestamp().isBefore(query.getFromDate())
+                        && !delivEvt.getTimestamp().isAfter(query.getToDate())
+                    )
+                    .toList();
         } else if (hasFromDate) {
-            // not specified so give current day
+            // toDate not specified so give from today on
             data = deliveryEvents.stream()
                     .filter(delivEvt -> !delivEvt.getTimestamp().isBefore(query.getFromDate()))
                     .toList();
@@ -203,8 +202,11 @@ public class DeliveryEventService {
             LocalDateTime endOfTheDay = LocalDateTime.now().toLocalDate().atTime(23, 59, 59);
 
             data = deliveryEvents.stream()
-                    .filter(delivEvt -> !delivEvt.getTimestamp().isBefore(startOfTheDay)
-                    && !delivEvt.getTimestamp().isAfter(endOfTheDay)).toList();
+                    .filter(delivEvt ->
+                        !delivEvt.getTimestamp().isBefore(startOfTheDay)
+                        && !delivEvt.getTimestamp().isAfter(endOfTheDay)
+                    )
+                    .toList();
         }
 
         return data;

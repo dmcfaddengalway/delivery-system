@@ -1,7 +1,6 @@
 package com.dmcf.deliverysystem.driver.repository;
 
-import com.dmcf.deliverysystem.common.constants.DriverRegion;
-import com.dmcf.deliverysystem.driver.model.Driver;
+import com.dmcf.deliverysystem.driver.entity.Driver;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

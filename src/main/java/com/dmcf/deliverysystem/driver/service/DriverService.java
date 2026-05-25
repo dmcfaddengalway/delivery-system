@@ -2,7 +2,7 @@ package com.dmcf.deliverysystem.driver.service;
 
 import com.dmcf.deliverysystem.common.constants.DriverRegion;
 import com.dmcf.deliverysystem.data.requests.CreateDriverRequest;
-import com.dmcf.deliverysystem.driver.model.Driver;
+import com.dmcf.deliverysystem.driver.entity.Driver;
 import com.dmcf.deliverysystem.driver.repository.DriverRepository;
 
 import org.springframework.stereotype.Service;

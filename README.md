@@ -20,7 +20,7 @@ I referenced this Spring Boot JPA documentation: https://docs.spring.io/spring-d
 Given the explicit instructions: "A query should define", and not "must", I thought there might be some flexibility in what info a user queries with. A user may not specify dates (should have a default fallback though), or region and just want a big overview of every deliveryEvent.
 
 ## AI
-I built and iterated over the controller, service and repository directories myself. I commented there my thoughts as I went through to give a good picture of my thought process. Any files generated with AI, like the token refresh classes or some parts of teh README.md, are explicitly marked as AI generated.
+I built and iterated over the controller, service and repository directories myself. I commented there my thoughts as I went through to give a good picture of my thought process. Any files generated with AI, like the token refresh classes (as they are QoL), are explicitly marked as AI generated. The tables in this README.md are AI generated. I followed the pattern used on the Hacker news API github page.
 
 Our company does encourage the use of AI, so to me, not using it would not demonstrate my ability to use appropriate and relevant tools. But not admitting to using it would be a lie. I still also need to demonstrate my programming abilities through the project though. It's a tool like any other and I did use it to springboard ideas and ensure I was doing best practices (eg. how to hand this over and not expose my API keys, queue links on github).
 
@@ -44,12 +44,6 @@ As I used my personal laptop for this coding challenge and not my work laptop, w
 ## API Endpoints
 
 ### Drivers
-#### Get All Drivers
-GET - http://localhost:8080/api/drivers
-
-#### Get One Driver (by ID)
-GET - http://localhost:8080/api/drivers/1
-
 #### Create Driver
 POST - http://localhost:8080/api/drivers
 
@@ -70,6 +64,12 @@ Example request body:
 }
 ```
 
+#### Get All Drivers
+GET - http://localhost:8080/api/drivers
+
+#### Get One Driver (by ID)
+GET - http://localhost:8080/api/drivers/1
+
 #### Import Drivers (by CSV file)
 GET - http://localhost:8080/api/drivers/import
 
@@ -81,7 +81,7 @@ See files in github (root folder) for dataset. I had AI generate me a CSV datase
 #### Create Delivery Event
 POST - http://localhost:8080/api/events
 
-### Request Body
+#### Request Body
 
 | Field       | Type                           | Description                                                                           |
 |-------------|--------------------------------|---------------------------------------------------------------------------------------|
@@ -103,6 +103,15 @@ Example request body:
 ---
 
 ### Analytics
+#### Request Body
+
+| Field       |             Type | Required | Description                                                                                   |
+|-------------|-----------------:|----------|-----------------------------------------------------------------------------------------------|
+| `driverIds` | List of integers | No       | One or more driver IDs. Comma-separated                                                       |
+| `regions`   |  List of strings | No       | One or more regions. One of: `NORTH`, `SOUTH`, `EAST`, or `WEST`. Comma separated or repeated |
+| `fromDate`  |    LocalDateTime | No       | Filter deliveries on or after this date. Format: `2026-05-22T08:00:00`                        |
+| `toDate`    |    LocalDateTime | No       | Filter deliveries on or before this date. Format: `2026-05-22T18:00:00`                       |
+
 #### Query by Driver(s)
 GET - http://localhost:8080/api/analytics?driverIds=1,2
 
@@ -121,7 +130,8 @@ GET - http://localhost:8080/api/analytics?driverIds=1,5&regions=NORTH&fromDate=2
 #### Query for all delivery events (default fallback)
 GET - http://localhost:8080/api/analytics
 
-### Query Params
+### Metrics
+#### Request Body
 
 | Field       |               Type | Required | Description                                                                                   |
 |-------------|-------------------:|----------|-----------------------------------------------------------------------------------------------|
@@ -130,10 +140,6 @@ GET - http://localhost:8080/api/analytics
 | `fromDate`  | ISO 8601 timestamp | No       | Filter deliveries on or after this date. Format: `2026-05-22T08:00:00`                        |
 | `toDate`    | ISO 8601 timestamp | No       | Filter deliveries on or before this date. Format: `2026-05-22T18:00:00`                       |
 
-### Bonus SQS Email Notification
-![SQS Email upon deliveryEvent](./SQSEmail.PNG)
-
-### Metrics
 #### Total Deliveries (no driver, no region filter)
 GET - https://localhost:8080/api/metrics
 
@@ -156,4 +162,7 @@ GET - https://localhost:8080/api/metrics?regions=North
 
 #### Metrics filtered by driver AND region
 GET - https://localhost:8080/api/metrics?driverIds=1,3&regions=North
+
+### Bonus SQS Email Notification
+![SQS Email upon deliveryEvent](./SQSEmail.PNG)
 

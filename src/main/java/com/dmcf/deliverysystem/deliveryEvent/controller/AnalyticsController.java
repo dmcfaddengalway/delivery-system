@@ -3,7 +3,7 @@ package com.dmcf.deliverysystem.deliveryEvent.controller;
 import com.dmcf.deliverysystem.common.constants.DriverRegion;
 import com.dmcf.deliverysystem.common.util.CollectionUtils;
 import com.dmcf.deliverysystem.data.queries.DeliveryEventQuery;
-import com.dmcf.deliverysystem.deliveryEvent.model.DeliveryEvent;
+import com.dmcf.deliverysystem.deliveryEvent.entity.DeliveryEvent;
 import com.dmcf.deliverysystem.deliveryEvent.service.DeliveryEventService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

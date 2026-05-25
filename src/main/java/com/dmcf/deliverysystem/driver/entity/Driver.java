@@ -1,4 +1,4 @@
-package com.dmcf.deliverysystem.driver.model;
+package com.dmcf.deliverysystem.driver.entity;
 
 import com.dmcf.deliverysystem.common.constants.DriverRegion;
 import jakarta.persistence.GeneratedValue;

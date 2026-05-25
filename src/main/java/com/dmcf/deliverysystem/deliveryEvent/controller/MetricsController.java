@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 
 import static org.springframework.http.HttpStatus.OK;
@@ -40,6 +41,33 @@ public class MetricsController {
             @RequestParam(required = false) LocalDateTime fromDate,
             @RequestParam(required = false) LocalDateTime toDate
     ) {
+        if (driverIds != null && !driverIds.isEmpty()) {
+            for (Integer driverId : driverIds) {
+                if (driverId <= 0) {
+                    throw new IllegalArgumentException("Driver IDs must be defined");
+                }
+            }
+        }
+
+//        if (regions != null && !regions.isEmpty()) {
+//            for (String region : regions) {
+//                try {
+//                    DriverRegion.valueOf(region.toUpperCase());
+//                } catch (IllegalArgumentException error) {
+//                    throw new IllegalArgumentException("Region does not exist.");
+//                }
+//            }
+//        }
+
+        if (fromDate != null && toDate != null) {
+            long daysBeweenFromAndTo = ChronoUnit.DAYS.between(fromDate, toDate);
+            // should also check month for Feb and days with 31 days
+            // but for brevity im doing 30 here
+            if (daysBeweenFromAndTo >= 30) {
+                throw new IllegalArgumentException("Too long of a timeframe.");
+            }
+        }
+
         DeliveryMetrics deliveryMetrics = deliveryEventService.getMetrics(driverIds, regions, fromDate, toDate);
 
         return ResponseEntity.status(OK).body(deliveryMetrics);

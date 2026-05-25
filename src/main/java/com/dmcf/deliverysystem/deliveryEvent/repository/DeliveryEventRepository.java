@@ -1,7 +1,7 @@
 package com.dmcf.deliverysystem.deliveryEvent.repository;
 
 import com.dmcf.deliverysystem.common.constants.DriverRegion;
-import com.dmcf.deliverysystem.deliveryEvent.model.DeliveryEvent;
+import com.dmcf.deliverysystem.deliveryEvent.entity.DeliveryEvent;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;

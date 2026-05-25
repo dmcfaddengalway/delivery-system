@@ -1,6 +1,6 @@
 package com.dmcf.deliverysystem.driver.controller;
 
-import com.dmcf.deliverysystem.driver.model.Driver;
+import com.dmcf.deliverysystem.driver.entity.Driver;
 import com.dmcf.deliverysystem.data.requests.CreateDriverRequest;
 import com.dmcf.deliverysystem.driver.service.DriverService;
 import org.springframework.web.bind.annotation.*;
@@ -19,6 +19,8 @@ public class DriverController {
         this.driverService = driverService;
     }
 
+    // I used these APIs first to validate my database was connected and mapping
+    // was correct
     @GetMapping("/drivers")
     public List<Driver> findAll() {
         return driverService.findAllDrivers();
@@ -38,12 +40,14 @@ public class DriverController {
     public String importDrivers(@RequestParam("file") MultipartFile file) throws IOException {
         // Edge cases - empty, not a CSV, missing - throw error
         if (file.isEmpty()) {
-            return "Error: File is empty";
+            throw new IOException("Error: File is empty");
         }
 
         if (!file.getOriginalFilename().endsWith(".csv")) {
-            return "Error: File is not a CSV";
+            throw new IOException("Error: File is not a CSV");
         }
+
+        // TODO: what if missing data within CSV file?
 
         // Wrap in try catch so errors can be displayed
         try {
@@ -51,7 +55,7 @@ public class DriverController {
 
             return "Drivers imported successfully";
         } catch (Error error) {
-            return "Drivers couldnt be imported, error: " + error.getMessage();
+            throw new IOException("Error importing drivers, error: " + error.getMessage());
         }
     }
 }
