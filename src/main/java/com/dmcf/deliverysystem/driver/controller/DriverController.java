@@ -5,7 +5,6 @@ import com.dmcf.deliverysystem.data.driver.CreateDriverRequest;
 import com.dmcf.deliverysystem.driver.service.DriverService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 

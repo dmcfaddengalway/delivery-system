@@ -11,7 +11,7 @@ import java.util.List;
 @Repository
 public interface DeliveryEventRepository extends JpaRepository<DeliveryEvent, Long> {
 
-    List<DeliveryEvent> findAll();
+    // Using JPAs built in findAll
 
     @Query("SELECT d FROM DeliveryEvent d WHERE d.driverId IN :driverIds")
     List<DeliveryEvent> findByDriverIds(List<Integer> driverIds);

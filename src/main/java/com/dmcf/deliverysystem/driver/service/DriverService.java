@@ -27,8 +27,9 @@ public class DriverService {
     }
 
     public Driver findByDriverId(Integer driverId) {
-        return this.driverRepository.findByDriverId(driverId);
-        // TODO: throw IllegalArgumentException here if the driver isnt found
+        return this.driverRepository.findById(driverId)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Driver with ID: " + driverId + "not found."));
     }
 
     public Driver createDriver(CreateDriverRequest request) {
