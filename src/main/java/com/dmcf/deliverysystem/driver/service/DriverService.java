@@ -47,7 +47,8 @@ public class DriverService {
 
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream))) {
             String line;
-            boolean isHeader = true;
+            int lineIndex = 1;
+            boolean isHeader = true; // assuming we have a header, see drivers_small.csv
 
             while ((line = reader.readLine()) != null) {
                 if (isHeader) {
@@ -58,16 +59,23 @@ public class DriverService {
                 // CSV, comma separated, split by token ','
                 String[] info = line.split(",");
 
-                Driver driver = new Driver();
-                driver.setName(info[1]);
-                driver.setPhone(info[2]);
-                driver.setEmail(info[3]);
+                if (info.length == 5) {
+                    Driver driver = new Driver();
+                    //skip id
+                    driver.setName(info[1].trim());
+                    driver.setPhone(info[2].trim());
+                    driver.setEmail(info[3].trim());
 
-                String regionStr = info[4].trim().toUpperCase();  // Convert to uppercase
-                DriverRegion region = DriverRegion.valueOf(regionStr);
-                driver.setRegion(region);
+                    String regionStr = info[4].trim().toUpperCase();  // Convert to uppercase
+                    DriverRegion region = DriverRegion.valueOf(regionStr);
+                    driver.setRegion(region);
 
-                drivers.add(driver);
+                    drivers.add(driver);
+
+                    lineIndex++;
+                } else {
+                    throw new IllegalArgumentException("CSV has incomplete data at: " + lineIndex);
+                }
             }
         }
 

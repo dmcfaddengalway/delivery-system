@@ -19,8 +19,6 @@ public class DriverController {
         this.driverService = driverService;
     }
 
-    // I used these APIs first to validate my database was connected and mapping
-    // was correct
     @GetMapping("/drivers")
     public List<Driver> findAll() {
         return driverService.findAllDrivers();

@@ -22,7 +22,7 @@ Given the explicit instructions: "A query should define", and not "must", I thou
 ## AI
 I built and iterated over the controller, service and repository directories myself. I commented there my thoughts as I went through to give a good picture of my thought process. Any files generated with AI, like the token refresh classes (as they are QoL), are explicitly marked as AI generated. The tables in this README.md are AI generated. I followed the pattern used on the Hacker news API github page.
 
-Our company does encourage the use of AI, so to me, not using it would not demonstrate my ability to use appropriate and relevant tools. But not admitting to using it would be a lie. I still also need to demonstrate my programming abilities through the project though. It's a tool like any other and I did use it to springboard ideas and ensure I was doing best practices (eg. how to hand this over and not expose my API keys, queue links on github).
+Our company does encourage the use of AI, so to me, not using it would not demonstrate my ability to use appropriate and relevant tools. But not admitting to using it would be disingenuous. I still also need to demonstrate my programming abilities through the project though. It's a tool like any other and I did use it to springboard ideas and ensure I was doing best practices (eg. how to hand this over and not expose my API keys, SQS queue links on github).
 
 As I used my personal laptop for this coding challenge and not my work laptop, which has a more complete development environment from over the past few years like Brew, JVM, ZSH terminal. I did run into installation and setup issues, so I occasionally used AI to triage errors in installing drivers, packages, and general set up. 
 
@@ -133,15 +133,15 @@ GET - http://localhost:8080/api/analytics
 ### Metrics
 #### Request Body
 
-| Field       |               Type | Required | Description                                                                                   |
-|-------------|-------------------:|----------|-----------------------------------------------------------------------------------------------|
-| `driverIds` |   List of integers | No       | One or more driver IDs. Comma-separated                                                       |
-| `regions`   |    List of strings | No       | One or more regions. One of: `NORTH`, `SOUTH`, `EAST`, or `WEST`. Comma separated or repeated |
-| `fromDate`  | ISO 8601 timestamp | No       | Filter deliveries on or after this date. Format: `2026-05-22T08:00:00`                        |
-| `toDate`    | ISO 8601 timestamp | No       | Filter deliveries on or before this date. Format: `2026-05-22T18:00:00`                       |
+| Field       |             Type | Required | Description                                                                                   |
+|-------------|-----------------:|----------|-----------------------------------------------------------------------------------------------|
+| `driverIds` | List of integers | No       | One or more driver IDs. Comma-separated                                                       |
+| `regions`   |  List of strings | No       | One or more regions. One of: `NORTH`, `SOUTH`, `EAST`, or `WEST`. Comma separated or repeated |
+| `fromDate`  |    LocalDateTime | No       | Filter deliveries on or after this date. Format: `2026-05-22T08:00:00`                        |
+| `toDate`    |    LocalDataTime | No       | Filter deliveries on or before this date. Format: `2026-05-22T18:00:00`                       |
 
 #### Total Deliveries (no driver, no region filter)
-GET - https://localhost:8080/api/metrics
+GET - http://localhost:8080/api/metrics
 
 Example response:
 ```
@@ -155,13 +155,13 @@ Example response:
 ```
 
 #### Metrics filtered by driver. NOT filtered by region
-GET - https://localhost:8080/api/metrics?driverIds=1
+GET - http://localhost:8080/api/metrics?driverIds=1
 
 #### Metrics filtered by region. NOT filtered by driver
-GET - https://localhost:8080/api/metrics?regions=North
+GET - http://localhost:8080/api/metrics?regions=North
 
 #### Metrics filtered by driver AND region
-GET - https://localhost:8080/api/metrics?driverIds=1,3&regions=North
+GET - http://localhost:8080/api/metrics?driverIds=1,3&regions=North
 
 ### Bonus SQS Email Notification
 ![SQS Email upon deliveryEvent](./SQSEmail.PNG)
