@@ -36,9 +36,6 @@ public class DeliveryEventService {
         this.queueUrl = System.getenv("AWS_SQS_QUEUE_URL");
         String region = System.getenv("AWS_REGION");
 
-        // debugging the queue, first queue I made didnt work and couldnt figure out why
-        System.out.println("Queue URL: " + queueUrl);
-
         if (queueUrl == null || queueUrl.isEmpty()) {
             throw new RuntimeException("AWS_SQS_QUEUE_URL environment variable not set. See .env.example for required vars.");
         }

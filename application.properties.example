@@ -1,0 +1,11 @@
+# RDS Configuration (replace with your values)
+aws.rds.hostname=${RDS_HOSTNAME}
+aws.rds.port=5432
+aws.rds.username=postgres
+aws.rds.database=postgres
+aws.rds.region=us-east-1
+
+# JPA
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
