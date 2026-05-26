@@ -5,6 +5,8 @@ import com.dmcf.deliverysystem.common.util.CollectionUtils;
 import com.dmcf.deliverysystem.data.delivery.DeliveryEventQuery;
 import com.dmcf.deliverysystem.deliveryEvent.entity.DeliveryEvent;
 import com.dmcf.deliverysystem.deliveryEvent.service.DeliveryEventService;
+import jakarta.validation.constraints.Min;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -53,12 +55,13 @@ class DeliveryAnalyticsController {
 
     // Pass 3: realised they should all be queryParams as it says SHOULD over MUST
     // eg. can have any of the params and not the rest of them
+    // Validation ref: https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/format/annotation/DateTimeFormat.html
     @GetMapping("/analytics")
     public ResponseEntity<List<DeliveryEvent>> getDeliveryData(
-            @RequestParam(required = false) List<Integer> driverIds,
+            @RequestParam(required = false) @Min(1) List<Integer> driverIds,
             @RequestParam(required = false) List<String> regions,
-            @RequestParam(required = false) LocalDateTime fromDate,
-            @RequestParam(required = false) LocalDateTime toDate
+            @RequestParam(required = false) @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss") LocalDateTime fromDate,
+            @RequestParam(required = false) @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss") LocalDateTime toDate
     ) {
         // TODO: have to validate queryParams (toDate no longer than a month out)
 

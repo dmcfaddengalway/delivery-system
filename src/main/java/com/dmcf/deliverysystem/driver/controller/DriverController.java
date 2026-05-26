@@ -3,6 +3,9 @@ package com.dmcf.deliverysystem.driver.controller;
 import com.dmcf.deliverysystem.driver.entity.Driver;
 import com.dmcf.deliverysystem.data.driver.CreateDriverRequest;
 import com.dmcf.deliverysystem.driver.service.DriverService;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -25,12 +28,16 @@ public class DriverController {
     }
 
     @GetMapping("/drivers/{driverId}")
-    public Driver findOne(@PathVariable Integer driverId) {
+    public Driver findOne(
+            @PathVariable @Min(1) Integer driverId
+    ) {
         return this.driverService.findByDriverId(driverId);
     }
 
     @PostMapping("/drivers")
-    public Driver createOne(@RequestBody CreateDriverRequest newDriverRequest) {
+    public Driver createOne(
+            @Valid @RequestBody CreateDriverRequest newDriverRequest
+    ) {
         return driverService.createDriver(newDriverRequest);
     }
 

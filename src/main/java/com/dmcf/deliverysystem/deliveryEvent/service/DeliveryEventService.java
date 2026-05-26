@@ -18,6 +18,7 @@ import software.amazon.awssdk.services.sqs.model.SendMessageResponse;
 import tools.jackson.databind.ObjectMapper;
 
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Map;
 
@@ -27,7 +28,6 @@ import static com.dmcf.deliverysystem.common.util.CollectionUtils.isNullOrEmpty;
 public class DeliveryEventService {
     private final SqsClient sqsClient;
     private final String queueUrl;
-    private final DriverRepository driverRepository;
     private final DeliveryEventRepository deliveryEventRepository;
 
     private final DeliveryEventQuery.Builder queryBuilder = new DeliveryEventQuery.Builder();
@@ -48,24 +48,13 @@ public class DeliveryEventService {
                 .region(Region.of(region))
                 .build();
 
-        this.driverRepository = driverRepository;
         this.deliveryEventRepository = deliveryEventRepository;
     }
 
     public void createDeliveryEventObject(CreateDeliveryRequest request) {
         // First validte the event has required components
         // Assuming we need to have all: driver, packageId and status at minimum (time is auto written)
-        if (!driverRepository.existsById(request.getDriverId()) || request.getDriverId() == null) {
-            throw new IllegalArgumentException("Driver with an ID of: " + request.getDriverId() + " does not exist.");
-        }
-
-        if (request.getStatus() == null) {
-            throw new IllegalArgumentException("Status cant be null.");
-        }
-
-        if (request.getPackageId() == null) {
-            throw new IllegalArgumentException("PackageID cant be null.");
-        }
+        // Changed validation to use Hibernate
 
         LocalDateTime timestamp = request.getTimestamp() != null
                 ? request.getTimestamp()
@@ -112,7 +101,7 @@ public class DeliveryEventService {
         boolean hasDriverIds = isDriverIdSpecified(query);
         boolean hasRegions = isRegionSpecified(query);
 
-        List<DeliveryEvent> deliveryEventList = null;
+        List<DeliveryEvent> deliveryEventList;
 
         if (hasDriverIds && hasRegions) {
             deliveryEventList = this.deliveryEventRepository.findByDriverIdsAndRegions(
@@ -127,7 +116,7 @@ public class DeliveryEventService {
             deliveryEventList = this.deliveryEventRepository.findAll();
         }
 
-        // now filter data back for dates
+        // now filter data for between dates
         if (query.getFromDate() != null || query.getToDate() != null) {
             deliveryEventList = filterDatesOfDeliveryEvents(deliveryEventList, query);
         }
@@ -136,6 +125,15 @@ public class DeliveryEventService {
     }
 
     public DeliveryMetricsResponse getMetrics(List<Integer> driverIds, List<String> regions, LocalDateTime fromDate, LocalDateTime toDate) {
+        if (fromDate != null && toDate != null) {
+            long daysBeweenFromAndTo = ChronoUnit.DAYS.between(fromDate, toDate);
+            // should also check month for Feb and days with 31 days
+            // but for brevity im doing 30 here
+            if (daysBeweenFromAndTo >= 30) {
+                throw new IllegalArgumentException("Too long of a timeframe.");
+            }
+        }
+
         List<DeliveryEvent> events;
         long totalDeliveries = 0;
         long statusDelivered = 0;
