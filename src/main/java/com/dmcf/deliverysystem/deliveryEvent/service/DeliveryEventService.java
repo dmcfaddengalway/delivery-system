@@ -169,12 +169,18 @@ public class DeliveryEventService {
                 .filter(delivery -> delivery.getStatus() == Status.DELIVERED)
                 .count();
 
+        long days;
         if (metricToTrack.equalsIgnoreCase("delivery_rate")) {
             return events.isEmpty() ? 0 : (double) totalSuccessfulDeliveries / events.size();
         } else if (metricToTrack.equalsIgnoreCase("delivered_avg_per_day")) {
-            long days = ChronoUnit.DAYS.between(fromDate, toDate);
+            if (fromDate != null && toDate != null) {
+                days = ChronoUnit.DAYS.between(fromDate, toDate);
 
-            return days == 0 ? totalSuccessfulDeliveries : (double) totalSuccessfulDeliveries / days;
+                return days == 0 ? totalSuccessfulDeliveries : (double) totalSuccessfulDeliveries / days;
+            } else {
+                // also could have just calc'd from first event date to last date
+                throw new IllegalArgumentException("From and To Dates must be provided.");
+            }
         } else if (metricToTrack.equalsIgnoreCase("total_deliveries")) {
             return events.size();
         } else {

@@ -128,14 +128,14 @@ GET - http://localhost:8080/api/analytics
 | `toDate`       |    LocalDateTime | No       | Filter deliveries on or before this date. Format: `2026-05-22T18:00:00`                      |
 
 #### Get Delivery Rate for Drivers
-GET - http://localhost:8080/api/metrics?driverIds=1,2&metricToTrack=delivery_rate
+GET - http://localhost:8080/api/delivery-metrics?driverIds=1,3&metricToTrack=delivery_rate
 
 Example response:
 ```json
 {
-    "value": 0.92,
+    "value": 0.67,
     "metricName": "delivery_rate",
-    "driverIds": [1, 2],
+    "driverIds": [1, 3],
     "regions": null,
     "fromDate": null,
     "toDate": null
@@ -143,33 +143,34 @@ Example response:
 ```
 
 #### Get Delivered Per Day by Region
-GET - http://localhost:8080/api/metrics?regions=North,South&metricToTrack=delivered_avg_per_day&fromDate=2026-05-01T00:00:00&toDate=2026-05-15T23:59:59
+GET - http://localhost:8080/api/delivery-metrics?regions=NORTH,SOUTH&metricToTrack=delivered_per_day&fromDate=2026-05-21T00:00:00&toDate=2026-05-22T23:59:59
 
 Example response:
 ```json
 {
-    "value": 45.5,
+    "value": 12.5,
     "metricName": "delivered_per_day",
     "driverIds": null,
     "regions": ["NORTH", "SOUTH"],
-    "fromDate": "2026-05-01T00:00:00",
-    "toDate": "2026-05-15T23:59:59"
+    "fromDate": "2026-05-21T00:00:00",
+    "toDate": "2026-05-22T23:59:59"
 }
 ```
 
 #### Get Total Deliveries
-GET - http://localhost:8080/api/metrics?driverIds=1&regions=East&metricToTrack=total_deliveries
+GET - http://localhost:8080/api/delivery-metrics?driverIds=5&metricToTrack=total_deliveries
 
 Example response:
 ```json
 {
-    "value": 127,
-    "metricName": "total_deliveries",
-    "driverIds": [1],
-    "regions": ["EAST"],
-    "fromDate": null,
-    "toDate": null
+   "value": 4,
+   "metricName": "total_deliveries",
+   "driverIds": [5],
+   "regions": null,
+   "fromDate": null,
+   "toDate": null
 }
 ```
+
 ### Bonus SQS Email Notification
 ![SQS Email upon deliveryEvent](./SQSEmail.PNG)
