@@ -39,6 +39,7 @@ public class DeliveryMetricsController {
     public ResponseEntity<DeliveryMetricsResponse> getDeliveryMetrics(
             @RequestParam(required = false) List<Integer> driverIds,
             @RequestParam(required = false) List<String> regions,
+            @RequestParam(required = false) String metricToTrack,
             @RequestParam(required = false) @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss") LocalDateTime fromDate,
             @RequestParam(required = false) @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss") LocalDateTime toDate
     ) {
@@ -50,7 +51,7 @@ public class DeliveryMetricsController {
             }
         }
 
-        DeliveryMetricsResponse deliveryMetricsResponse = deliveryEventService.getMetrics(driverIds, regions, fromDate, toDate);
+        DeliveryMetricsResponse deliveryMetricsResponse = deliveryEventService.getMetrics(driverIds, regions, metricToTrack, fromDate, toDate);
 
         return ResponseEntity.status(OK).body(deliveryMetricsResponse);
     }

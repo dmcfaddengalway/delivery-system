@@ -124,7 +124,7 @@ public class DeliveryEventService {
         return deliveryEventList;
     }
 
-    public DeliveryMetricsResponse getMetrics(List<Integer> driverIds, List<String> regions, LocalDateTime fromDate, LocalDateTime toDate) {
+    public DeliveryMetricsResponse getMetrics(List<Integer> driverIds, List<String> regions, String metricToTrack, LocalDateTime fromDate, LocalDateTime toDate) {
         if (fromDate != null && toDate != null) {
             long daysBeweenFromAndTo = ChronoUnit.DAYS.between(fromDate, toDate);
             // should also check month for Feb and days with 31 days
@@ -146,6 +146,7 @@ public class DeliveryEventService {
         DeliveryEventQuery metricsQuery = queryBuilder
                 .driverIds(driverIds)
                 .regions(regionEnumValues)
+                .metricToTrack(metricToTrack)
                 .fromDate(fromDate)
                 .toDate(toDate)
                 .build();
@@ -153,16 +154,32 @@ public class DeliveryEventService {
         // we need all filtered events to calculate percentages
         events = getAnalytics(metricsQuery);
 
-        totalDeliveries = events.size();
-        statusDelivered = events.stream()
+        double metricValue = calculateMetrics(metricToTrack, events, fromDate, toDate);
+
+        return new DeliveryMetricsResponse(metricValue, metricToTrack, driverIds, regionEnumValues, fromDate, toDate);
+    }
+
+    private double calculateMetrics(
+            String metricToTrack,
+            List<DeliveryEvent> events,
+            LocalDateTime fromDate,
+            LocalDateTime toDate
+    ) {
+        long totalSuccessfulDeliveries = events.stream()
                 .filter(delivery -> delivery.getStatus() == Status.DELIVERED)
                 .count();
-        statusFailed = events.stream()
-                .filter(delivery -> delivery.getStatus() == Status.FAILED)
-                .count();
-        // Future: add PICKED_UP, RETURNED and IN_TRANSIT too
 
-        return new DeliveryMetricsResponse(driverIds, regionEnumValues, totalDeliveries, statusDelivered, statusFailed);
+        if (metricToTrack.equalsIgnoreCase("delivery_rate")) {
+            return events.isEmpty() ? 0 : (double) totalSuccessfulDeliveries / events.size();
+        } else if (metricToTrack.equalsIgnoreCase("delivered_avg_per_day")) {
+            long days = ChronoUnit.DAYS.between(fromDate, toDate);
+
+            return days == 0 ? totalSuccessfulDeliveries : (double) totalSuccessfulDeliveries / days;
+        } else if (metricToTrack.equalsIgnoreCase("total_deliveries")) {
+            return events.size();
+        } else {
+            throw new IllegalArgumentException("Not a valid metric to query for");
+        }
     }
 
     private boolean isRegionSpecified(DeliveryEventQuery query) {

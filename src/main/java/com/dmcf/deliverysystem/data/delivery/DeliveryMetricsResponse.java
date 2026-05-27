@@ -2,35 +2,55 @@ package com.dmcf.deliverysystem.data.delivery;
 
 import com.dmcf.deliverysystem.common.constants.DriverRegion;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public class DeliveryMetricsResponse {
+    private Double metricValue;
+    private String metricToTrack;
     private List<Integer> driverIds;
     private List<DriverRegion> region;
-    private Long totalNumOfDeliveries;
-    private Long totalDelivered;
-    private Long totalFailed;
+    private LocalDateTime fromDate;
+    private LocalDateTime toDate;
 
     public DeliveryMetricsResponse(
+            double metricValue,
+            String metricToTrack,
             List<Integer> driverIds,
             List<DriverRegion> region,
-            Long totalNumOfDeliveries,
-            Long totalDelivered,
-            Long totalFailed
+            LocalDateTime fromDate,
+            LocalDateTime toDate
     ) {
+        this.metricValue = metricValue;
+        this.metricToTrack = metricToTrack;
         this.driverIds = driverIds;
         this.region = region;
-        this.totalNumOfDeliveries = totalNumOfDeliveries;
-        this.totalDelivered = totalDelivered;
-        this.totalFailed = totalFailed;
+        this.fromDate = fromDate;
+        this.toDate = toDate;
     }
 
     // Getters and Setters
-    public List<Integer> getDriverId() {
+    public Double getMetricValue() {
+        return metricValue;
+    }
+
+    public void setMetricValue(Double metricValue) {
+        this.metricValue = metricValue;
+    }
+
+    public String getMetricToTrack() {
+        return metricToTrack;
+    }
+
+    public void setMetricToTrack(String metricToTrack) {
+        this.metricToTrack = metricToTrack;
+    }
+
+    public List<Integer> getDriverIds() {
         return driverIds;
     }
 
-    public void setDriverId(List<Integer> driverIds) {
+    public void setDriverIds(List<Integer> driverIds) {
         this.driverIds = driverIds;
     }
 
@@ -42,27 +62,19 @@ public class DeliveryMetricsResponse {
         this.region = region;
     }
 
-    public Long getTotalNumOfDeliveries() {
-        return totalNumOfDeliveries;
+    public LocalDateTime getFromDate() {
+        return fromDate;
     }
 
-    public void setTotalNumOfDeliveries(Long totalNumOfDeliveries) {
-        this.totalNumOfDeliveries = totalNumOfDeliveries;
+    public void setFromDate(LocalDateTime fromDate) {
+        this.fromDate = fromDate;
     }
 
-    public Long getTotalDelivered() {
-        return totalDelivered;
+    public LocalDateTime getToDate() {
+        return toDate;
     }
 
-    public void setTotalDelivered(Long totalDelivered) {
-        this.totalDelivered = totalDelivered;
-    }
-
-    public Long getTotalFailed() {
-        return totalFailed;
-    }
-
-    public void setTotalFailed(Long totalFailed) {
-        this.totalFailed = totalFailed;
+    public void setToDate(LocalDateTime toDate) {
+        this.toDate = toDate;
     }
 }

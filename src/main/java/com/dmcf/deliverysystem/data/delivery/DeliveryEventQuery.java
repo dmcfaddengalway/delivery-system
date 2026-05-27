@@ -9,12 +9,14 @@ import java.util.List;
 public class DeliveryEventQuery {
     private List<Integer> driverIds;
     private List<DriverRegion> regions;
+    private String metricToTrack;
     private LocalDateTime fromDate;
     private LocalDateTime toDate;
 
     public static class Builder {
         private List<Integer> driverIds;
         private List<DriverRegion> regions;
+        private String metricToTrack;
         private LocalDateTime fromDate;
         private LocalDateTime toDate;
 
@@ -25,6 +27,11 @@ public class DeliveryEventQuery {
 
         public Builder regions(List<DriverRegion> regions) {
             this.regions = regions;
+            return this;
+        }
+
+        public Builder metricToTrack(String metricToTrack) {
+            this.metricToTrack = metricToTrack;
             return this;
         }
 
@@ -42,6 +49,7 @@ public class DeliveryEventQuery {
             DeliveryEventQuery deliveryEventQuery = new DeliveryEventQuery();
             deliveryEventQuery.driverIds = driverIds;
             deliveryEventQuery.regions = regions;
+            deliveryEventQuery.metricToTrack = metricToTrack;
             deliveryEventQuery.fromDate = fromDate;
             deliveryEventQuery.toDate = toDate;
 
@@ -63,6 +71,14 @@ public class DeliveryEventQuery {
 
     public void setRegions(List<DriverRegion> regions) {
         this.regions = regions;
+    }
+
+    public String getMetrickToTrck() {
+        return metricToTrack;
+    }
+
+    public void setMetricToTrack(String metricToTrack) {
+        this.metricToTrack = metricToTrack;
     }
 
     public LocalDateTime getFromDate() {

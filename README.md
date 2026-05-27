@@ -41,7 +41,7 @@ POST - http://localhost:8080/api/drivers
 | `region` | string | Service region. One of: `NORTH`, `SOUTH`, `EAST`, or `WEST` |
 
 Example request body:
-```
+```json
 {
     "name": "Penelope Pasta",
     "email": "penelope.pasta@rigatoni.com",
@@ -77,7 +77,7 @@ POST - http://localhost:8080/api/events
 | `timestamp` | timestamp                      | Created automatically server-side. Overwritten if not specified.                      |
 
 Example request body:
-```
+```json
 {
 "packageId": 2000,
 "driverId": 1,
@@ -117,38 +117,59 @@ GET - http://localhost:8080/api/analytics?driverIds=1,5&regions=NORTH&fromDate=2
 GET - http://localhost:8080/api/analytics
 
 ### Metrics
-#### Request Body
+#### Request Parameters
 
-| Field       |             Type | Required | Description                                                                                   |
-|-------------|-----------------:|----------|-----------------------------------------------------------------------------------------------|
-| `driverIds` | List of integers | No       | One or more driver IDs. Comma-separated                                                       |
-| `regions`   |  List of strings | No       | One or more regions. One of: `NORTH`, `SOUTH`, `EAST`, or `WEST`. Comma separated or repeated |
-| `fromDate`  |    LocalDateTime | No       | Filter deliveries on or after this date. Format: `2026-05-22T08:00:00`                        |
-| `toDate`    |    LocalDataTime | No       | Filter deliveries on or before this date. Format: `2026-05-22T18:00:00`                       |
+| Field          |             Type | Required | Description                                                                                  |
+|----------------|-----------------:|----------|----------------------------------------------------------------------------------------------|
+| `driverIds`    | List of integers | No       | One or more driver IDs. Comma-separated                                                      |
+| `regions`      |  List of strings | No       | One or more regions. One of: `NORTH`, `SOUTH`, `EAST`, or `WEST`. Comma-separated |
+| `metricToTrack` |       string | **Yes**  | Metric to calculate. One of: `delivery_rate`, `delivered_per_day`, `total_deliveries`        |
+| `fromDate`     |    LocalDateTime | No       | Filter deliveries on or after this date. Format: `2026-05-22T08:00:00`                       |
+| `toDate`       |    LocalDateTime | No       | Filter deliveries on or before this date. Format: `2026-05-22T18:00:00`                      |
 
-#### Total Deliveries (no driver, no region filter)
-GET - http://localhost:8080/api/metrics
+#### Get Delivery Rate for Drivers
+GET - http://localhost:8080/api/metrics?driverIds=1,2&metricToTrack=delivery_rate
 
 Example response:
-```
+```json
 {
-    "region": [],
-    "totalNumOfDeliveries": 49,
-    "totalDelivered": 10,
-    "totalFailed": 5,
-    "driverId": null
+    "value": 0.92,
+    "metricName": "delivery_rate",
+    "driverIds": [1, 2],
+    "regions": null,
+    "fromDate": null,
+    "toDate": null
 }
 ```
 
-#### Metrics filtered by driver. NOT filtered by region
-GET - http://localhost:8080/api/metrics?driverIds=1
+#### Get Delivered Per Day by Region
+GET - http://localhost:8080/api/metrics?regions=North,South&metricToTrack=delivered_avg_per_day&fromDate=2026-05-01T00:00:00&toDate=2026-05-15T23:59:59
 
-#### Metrics filtered by region. NOT filtered by driver
-GET - http://localhost:8080/api/metrics?regions=North
+Example response:
+```json
+{
+    "value": 45.5,
+    "metricName": "delivered_per_day",
+    "driverIds": null,
+    "regions": ["NORTH", "SOUTH"],
+    "fromDate": "2026-05-01T00:00:00",
+    "toDate": "2026-05-15T23:59:59"
+}
+```
 
-#### Metrics filtered by driver AND region
-GET - http://localhost:8080/api/metrics?driverIds=1,3&regions=North
+#### Get Total Deliveries
+GET - http://localhost:8080/api/metrics?driverIds=1&regions=East&metricToTrack=total_deliveries
 
+Example response:
+```json
+{
+    "value": 127,
+    "metricName": "total_deliveries",
+    "driverIds": [1],
+    "regions": ["EAST"],
+    "fromDate": null,
+    "toDate": null
+}
+```
 ### Bonus SQS Email Notification
 ![SQS Email upon deliveryEvent](./SQSEmail.PNG)
-
