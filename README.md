@@ -14,18 +14,18 @@ I'm happy to talk more about how I have used AI extensively in my day-to-day wor
 
 ## Setup
 
-### Reqs:
-1. AWS acct (w/ RDS, SQS permission)
-2. Postman acct to use the API endpoints
-3. Java 17
-4. Maven
+### System reqs:
+1. Java 17
+2. Maven
+3. PostgreSQL
+4. AWS Account: With RDS, SQS, and IAM permissions
+5. Postman: For testing API endpoints
 
 ### Steps:
 1. Clone the repo
-2. Copy `.env.example` to `.env`
-3. Fill in the AWS values (will share in email)
-4. export AWS_SQS_QUEUE_URL="your-queue-url"
-   export AWS_REGION="us-east-1"
+2. Copy `.env.example` values to `.env` and fill in `.env` with your AWS credentials and RDS endpoint (values will be shared in email)
+3. `mvn clean install`
+4. `mvn spring-boot:run`. The app will start on http://localhost:8080
 
 ## API Endpoints
 
@@ -128,7 +128,7 @@ GET - http://localhost:8080/api/analytics
 | `toDate`       |    LocalDateTime | No       | Filter deliveries on or before this date. Format: `2026-05-22T18:00:00`                      |
 
 #### Get Delivery Rate for Drivers
-GET - http://localhost:8080/api/delivery-metrics?driverIds=1,3&metricToTrack=delivery_rate
+GET - http://localhost:8080/api/metrics?driverIds=1,3&metricToTrack=delivery_rate
 
 Example response:
 ```json
@@ -143,13 +143,13 @@ Example response:
 ```
 
 #### Get Delivered Per Day by Region
-GET - http://localhost:8080/api/delivery-metrics?regions=NORTH,SOUTH&metricToTrack=delivered_per_day&fromDate=2026-05-21T00:00:00&toDate=2026-05-22T23:59:59
+GET - http://localhost:8080/api/metrics?regions=North,South&metricToTrack=delivered_avg_per_day&fromDate=2026-05-21T00:00:00&toDate=2026-05-22T23:59:59
 
 Example response:
 ```json
 {
     "value": 12.5,
-    "metricName": "delivered_per_day",
+    "metricName": "delivered_avg_per_day",
     "driverIds": null,
     "regions": ["NORTH", "SOUTH"],
     "fromDate": "2026-05-21T00:00:00",
@@ -158,7 +158,7 @@ Example response:
 ```
 
 #### Get Total Deliveries
-GET - http://localhost:8080/api/delivery-metrics?driverIds=5&metricToTrack=total_deliveries
+GET - http://localhost:8080/api/metrics?driverIds=5&metricToTrack=total_deliveries
 
 Example response:
 ```json
